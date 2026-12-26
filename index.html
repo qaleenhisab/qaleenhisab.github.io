@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قالین کارخانہ حساب</title>
+<meta name="claude:search" content="قالین کے کارخانے کا حساب رجسٹر۔ ہر مزدور کے کھاتے میں وار، مزدوری اور ادائیگی درج کی جاتی ہے اور بقایا خود نکلتا ہے۔">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#f4f1ea;--ink:#1b2733;--card:#fff;--line:#1b273318;--mut:#647283;--pri:#1f4e79;--pri2:#2c72ad;--red:#9d2638;--gold:#e0b04a;--shadow:0 4px 16px #1b273312;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1821;--ink:#e8edf0;--card:#182634;--line:#ffffff1c;--mut:#9fb0c0;--shadow:0 4px 16px #0006}}
+:root[data-theme="dark"]{--bg:#0f1821;--ink:#e8edf0;--card:#182634;--line:#ffffff1c;--mut:#9fb0c0;--shadow:0 4px 16px #0006}
+*{box-sizing:inherit}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/2.2 'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif}
+h1{margin:0;padding:30px 12px 60px;text-align:center;color:#fff;font-size:1.6rem;line-height:2.4;background:linear-gradient(135deg,#6e1626,#9d2638);border-bottom:5px solid var(--gold);border-radius:0 0 30px 30px}
+body:has(main:not([hidden])) h1{display:none}
+input,select{width:100%;font:inherit;padding:8px 14px;margin-bottom:8px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:3px solid #2c72ad66;outline-offset:1px}
+button{font:inherit;border:0;border-radius:12px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:6px 18px;cursor:pointer}
+button:active{transform:scale(.97)}
+#lock{max-width:360px;margin:-38px auto 24px;width:calc(100% - 32px);padding:26px 22px;text-align:center;background:var(--card);border-radius:24px;box-shadow:var(--shadow)}
+#lock h2{margin:4px 0}#lock button{width:100%;margin-top:8px}#lock input{text-align:center}
+#lock .see{display:block;text-align:right}.see input{width:auto}
+#lock details{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}#lock summary{cursor:pointer;color:var(--pri2)}
+.medal{width:60px;height:60px;margin:8px auto 22px;background:var(--red);border:3px solid var(--gold);transform:rotate(45deg);display:grid;place-items:center}
+.medal i{width:28px;height:28px;background:var(--gold);border:6px double #172a3a;border-radius:50%}
+main{max-width:640px;margin:auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;display:flex;align-items:center;gap:12px;padding:8px 14px;background:linear-gradient(135deg,#132c4c,#245a86);color:#fff;border-bottom:4px solid var(--gold)}
+header b{flex:1;font-size:1.15rem}
+#menu{background:none;font-size:1.5rem;padding:0 4px}
+#out{background:#ffffff1f;border:1px solid #fff6;border-radius:30px;padding:2px 14px;font-size:.9rem}
+.body{padding:14px 14px 100px}
+nav{position:fixed;z-index:5;top:0;bottom:0;left:0;width:240px;padding:calc(env(safe-area-inset-top,0px) + 16px) 12px 16px;display:flex;flex-direction:column;gap:6px;overflow:auto;background:linear-gradient(#132c4c,#245a86);color:#fff;transform:translateX(-100%);visibility:hidden;transition:.2s}
+.open nav{transform:none;visibility:visible}
+nav button{background:none;border-left:4px solid transparent;text-align:right;padding:6px 14px}
+nav button.on{background:#ffffff22;border-left-color:var(--gold)}
+.brand{text-align:center;border-bottom:1px solid #fff3;padding-bottom:8px}.brand .medal{width:42px;height:42px;margin:10px auto 18px}.brand .medal i{width:18px;height:18px;border-width:4px}
+#tabUsers{margin-top:auto;border-top:1px solid #fff4}
+#shade{position:fixed;inset:0;background:#0008;z-index:4}
+#bar{position:fixed;z-index:3;bottom:0;left:0;right:0;max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px #0001;padding:4px 4px calc(env(safe-area-inset-bottom,0px) + 4px)}
+#bar button{background:none;color:var(--mut);padding:2px 0;font-size:.8rem;line-height:2}
+#bar button span{display:block;font:20px/1.4 sans-serif}
+#bar button.on{color:var(--pri2);background:#2c72ad1a;font-weight:700}
+h2{display:flex;align-items:center;gap:10px;font-size:1.15rem;margin:18px 0 10px}
+h2::before{content:"";width:10px;height:10px;background:var(--gold);transform:rotate(45deg);flex:none}
+.row,.body form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.body form{padding:14px}.body form button{width:100%;margin-top:6px}
+.row button{margin:4px 0 2px 6px}
+.total{font-weight:700}
+summary{cursor:pointer}
+#dash{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+#dash .row{margin:0;color:#fff;border:0;background:linear-gradient(135deg,var(--pri),var(--pri2))}
+#dash .row:nth-child(2){background:linear-gradient(135deg,#0f766e,#17968c)}
+#dash .row:nth-child(3){background:linear-gradient(135deg,#8e1f2f,#b83a4b)}
+#dash .row:nth-child(4){background:linear-gradient(135deg,#7d590c,#a87b14)}
+#dash .row:nth-child(5){background:linear-gradient(135deg,#4a3b8f,#6654b5)}
+#dash .row:nth-child(6){background:linear-gradient(135deg,#475569,#64748b)}
+#dash small{display:block;font-size:.8rem}#dash strong{display:block;font:700 1.6rem/1.4 system-ui,sans-serif;direction:ltr;text-align:right}
+.range{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.85rem;color:var(--mut)}
+#owed .row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-right:5px solid #b83a4b}
+#workers .row{border-right:5px solid var(--pri2)}
+#list .row{border-right:5px solid #0f766e}
+#running{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+#running>.row{grid-column:1/-1}
+.loom{background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:12px;text-align:center;box-shadow:var(--shadow)}
+.loom[open]{grid-column:1/-1}.loom summary{list-style:none}.loom summary::-webkit-details-marker{display:none}
+.loom b{display:block;font:700 1.6rem/1.6 system-ui,sans-serif;direction:ltr;color:var(--pri2)}.loom span{display:block}
+progress{width:100%;accent-color:#0f766e}
+table{width:100%;border-collapse:collapse;white-space:nowrap;background:var(--card)}td,th{border:1px solid var(--line);padding:2px 10px}th{background:var(--pri);color:#fff}tr:nth-child(even) td{background:#2c72ad12}
+#t{background:linear-gradient(135deg,#8e1f2f,#b83a4b);color:#fff;border-radius:16px;text-align:center;padding:14px;font-size:1.25rem}
+#t.clear{background:linear-gradient(135deg,#0f766e,#17968c)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.seg button{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.seg button.on{background:var(--pri);color:#fff}
+.preview{margin:4px 0;padding:4px 12px;border-radius:12px;background:#0f766e1c;text-align:center;font-weight:700}
+.preview:empty{display:none}
+#wa{display:block;text-align:center;background:#12733f;color:#fff;border-radius:12px;padding:6px;text-decoration:none;margin-bottom:10px}
+#remind{border-right:5px solid var(--gold)}
+#toast{position:fixed;z-index:6;left:12px;right:12px;bottom:92px;max-width:420px;margin:auto;background:#172a3a;color:#fff;border:1px solid var(--gold);border-radius:14px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#toast button{background:var(--gold);color:#172a3a;font-weight:700}
+@media(prefers-reduced-motion:reduce){nav{transition:none}}
+body:not(:has(main:not([hidden]))){background:radial-gradient(circle at 20% 0,#2c72ad22,#0000 50%),repeating-linear-gradient(45deg,#0000 0 22px,#e0b04a14 22px 23px),repeating-linear-gradient(-45deg,#0000 0 22px,#e0b04a14 22px 23px),var(--bg);min-height:100vh}
+#lock{border-top:5px solid var(--gold);box-shadow:0 18px 50px #1b273326;position:relative}
+#lock .link{background:none;color:var(--pri2);font-size:.9rem}
+.safe{font-size:.8rem;color:var(--mut);margin:6px 0 0}#msg{color:var(--mut)}
+body.busy{cursor:progress}body.busy #lock button{opacity:.6}
+.viewer #add,.viewer #open,.viewer #work,.viewer #pay,.viewer .seg,.viewer #jobs details>button:not(:last-child){display:none!important}
+body:not(.owner) .own,body:not(.owner) #drop,body:not(.owner) #remind{display:none!important}
+.user{display:flex;align-items:center;gap:10px}.user b{flex:1}.user small{color:var(--mut)}
+#logList{font-size:.9rem}.line{border-bottom:1px solid var(--line);padding:4px 0}
+.row,.loom,.body form{transition:box-shadow .2s}
+#dash .row{position:relative;overflow:hidden}#dash .row::after{content:"";position:absolute;width:64px;height:64px;left:-22px;bottom:-26px;border:6px double #ffffff38;transform:rotate(45deg)}
+header b{letter-spacing:0}
+body:not(:has(main:not([hidden]))){background:var(--bg)}
+body:not(:has(main:not([hidden]))) h1{display:none}
+#gate{background:var(--bg);min-height:100vh}#gate:has(~main:not([hidden])){display:none}
+.hero{background:linear-gradient(150deg,#10233d,#1d4a75);color:#fff;padding:22px 24px 72px;border-radius:0 0 34px 34px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:#ffffff0a;top:-90px;left:-120px}
+.hero>*{position:relative;max-width:460px;margin-inline:auto}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700}.logo svg{width:48px;height:48px}
+.tag{display:flex;align-items:center;gap:14px;margin-top:14px}.tag p{flex:1;margin:0;font-size:1.35rem;font-weight:700;line-height:2.3}.tag em{font-style:normal;color:#f2c14e;display:block}
+.tag svg{width:44%;max-width:190px;border:1.5px solid #e0b04a66;border-radius:22px;background:#ffffff0d;padding:8px}
+#gate #lock{margin:-48px auto 16px;max-width:440px;padding:24px 24px 20px;text-align:right;border-top:6px solid #f2c14e;border-radius:28px}
+#lock h2{display:block;font-size:1.7rem;margin:0}#lock h2::before{display:none}
+#msg{margin:0 0 8px}
+#lock label.f{display:block;font-weight:700;margin-top:6px}
+#lock input:not([type=checkbox]){text-align:right;padding:12px 16px;border-radius:14px;margin-bottom:6px;font-weight:400}
+.pw{position:relative;display:block}.pw input{padding-left:52px!important}
+#lock .eye{position:absolute;left:6px;top:50%;translate:0 -60%;width:42px;height:42px;margin:0;padding:8px;background:none;color:var(--mut)}
+.eye svg{width:100%;height:100%;display:block}.eye.on svg .cut{display:none}
+#lock button:not(.eye):not(.link){padding:10px;font-weight:700;margin-top:14px}
+#lock .link{margin-top:6px;color:var(--mut)}
+.safe{text-align:center;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+#msg.err{background:#b83a4b1f;color:#c0283c;border:1.5px solid #c0283c;border-radius:12px;padding:6px 12px;font-weight:700;margin:8px 0 0}
+#mailLink{display:block;text-align:center}#mailLink[hidden]{display:none}
+.viewer #phoneForm{display:none!important}.row form{box-shadow:none;margin-top:8px}
+nav{width:250px}
+nav>button{display:flex;align-items:center;gap:14px;padding:5px 14px;flex:none;border-radius:10px}
+nav>button svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tabUsers{margin-top:0;border-top:0}
+#me{margin-top:auto;flex:none;text-align:center;border:1px solid #fff3;border-radius:16px;padding:8px 10px 10px;background:#ffffff0d}
+#me b{display:block}#me small{display:block;opacity:.75}
+#me button{width:100%;margin-top:6px;background:#9d263855;border:1px solid #ef6b6b;border-radius:30px}
+#out{background:none;color:#ffb4b4;border-color:#ef6b6b}
+.body form .eye{position:absolute;left:6px;top:50%;translate:0 -60%;width:42px;height:42px;margin:0;padding:8px;background:none;color:var(--mut)}
+.body form label{display:block;font-weight:700}.body form label input{font-weight:400}
+.sub{color:var(--mut);font-size:.85rem;margin:0 0 10px}
+.log{display:grid;grid-template-columns:auto 1fr;column-gap:16px;padding:12px 16px}
+.log span{color:var(--mut);font-weight:700}.log div{text-align:left;overflow-wrap:anywhere;unicode-bidi:plaintext}
+#preview img{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.body form .two button#print{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.chk{display:flex!important;align-items:center;gap:10px}.chk input{width:22px;height:22px;margin:0}
+#repForm summary{cursor:pointer;color:var(--pri2);margin-top:8px}
+@media print{@page{size:A4;margin:0}body{background:#fff!important}header,nav,#bar,#shade,#toast,#repForm,#repPage>.sub,h1,#gate{display:none!important}.body,main{padding:0!important;margin:0!important;max-width:none!important;background:none!important}#preview img{width:210mm;height:296mm;border:0;border-radius:0;box-shadow:none;margin:0;break-after:page}#preview img:last-child{break-after:auto}body:not(:has(main:not([hidden]))){min-height:0}}
+#bar button svg{display:block;width:22px;height:22px;margin:2px auto 0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hello{background:linear-gradient(135deg,#132c4c,#245a86);color:#fff;border-radius:18px;padding:12px 16px;margin-bottom:10px;border-bottom:4px solid var(--gold)}
+.hello b{display:block;font-size:1.2rem}.hello small{opacity:.8}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.quick button{background:var(--card);color:var(--pri2);border:1.5px solid var(--line);box-shadow:var(--shadow);font-weight:700}
+.viewer .quick{display:none}
+#workers .row .top,#owed .row .top{display:flex;align-items:center;gap:12px;width:100%}
+.av{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;border:2px solid var(--gold);font-weight:700}
+.top button{background:none;color:var(--ink);font-weight:700;font-size:1.1rem;padding:0;margin:0;flex:1;text-align:right}
+.badge{display:inline-block;border-radius:30px;padding:0 14px;font-weight:700;background:#b83a4b1f;color:#c0283c}
+.badge.ok{background:#0f766e1f;color:#0f8a7d}
+#owed .row{display:block}
+button.danger{background:none;color:#c0283c;border:1.5px solid #c0283c}
+button.soft{background:none;color:var(--pri2);border:1.5px solid var(--pri2)}
+#drop{width:100%;background:none;color:#c0283c;border:1.5px solid #c0283c;margin-top:8px}
+</style>
+</head>
+<body>
+<h1>قالین کارخانہ حساب</h1>
+<div id="gate"><div class="hero">
+<div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#fff"/><path d="M24 8 40 24 24 40 8 24Z" fill="#8e1f2f"/><path d="M24 15 33 24 24 33 15 24Z" fill="#e0b04a"/><path d="M24 20 28 24 24 28 20 24Z" fill="#10233d"/></svg>قالین کارخانہ</div>
+<div class="tag"><p>ہر وار کا حساب<em>ہر روپے کا حساب</em></p>
+<svg viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke-width="1.5"><rect x="14" y="8" width="92" height="84" stroke="#f2c14e"/><rect x="20" y="14" width="80" height="72" stroke="#fff6"/><path d="M60 20 92 50 60 80 28 50Z" stroke="#f2c14e" fill="#8e1f2f"/><path d="M60 32 79 50 60 68 41 50Z" stroke="#fff"/><path d="M60 42 69 50 60 58 51 50Z" fill="#f2c14e"/><path d="M22 3v5m10-5v5m10-5v5m10-5v5m10-5v5m10-5v5m10-5v5m10-5v5M22 92v5m10-5v5m10-5v5m10-5v5m10-5v5m10-5v5m10-5v5m10-5v5" stroke="#fff8"/></svg></div></div>
+<form id="lock" autocomplete="off">
+<h2 id="lockTitle">لاگ اِن</h2>
+<p id="msg" role="alert"></p>
+<div id="setupBox" hidden>
+<div id="oldBox" hidden><input id="oldpin" data-secret type="password" placeholder="پرانا کوڈ یا خفیہ لفظ"></div>
+<input id="sname" placeholder="مالک کا نام" maxlength="30">
+<input id="spass" data-secret type="password" autocomplete="new-password" placeholder="پاس ورڈ (کم از کم 8)">
+<input id="spass2" data-secret type="password" autocomplete="new-password" placeholder="پاس ورڈ دوبارہ">
+<input id="sword" data-secret type="password" placeholder="خفیہ جملہ (بھولنے کی صورت میں، کم از کم 10)">
+<button>اکاؤنٹ بنائیں</button></div>
+<div id="loginBox"><label class="f" for="who">یوزر نام</label><input id="who" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="اپنا نام لکھیں"><label class="f" for="pin">پاس ورڈ</label><input id="pin" data-secret type="password" autocomplete="off" placeholder="پاس ورڈ"><button>داخل ہوں</button><button type="button" id="forgot" class="link">پاس ورڈ بھول گئے؟ مالک سے رابطہ کریں۔ مالک یہاں دبائیں</button></div>
+<div id="recBox" hidden><input id="word" data-secret type="password" placeholder="خفیہ جملہ"><input id="rpass" data-secret type="password" placeholder="نیا پاس ورڈ (کم از کم 8)"><button>پاس ورڈ بدلیں</button><button type="button" id="cancelRec" class="link">واپس</button></div>
+<p class="safe">🔒 ریکارڈ اس فون پر خفیہ (encrypted) محفوظ ہوتا ہے</p>
+</form></div>
+<main hidden>
+<header><button id="menu" type="button" aria-label="مینو">☰</button><b id="title">ڈیش بورڈ</b><button id="out" type="button">لاگ آؤٹ</button></header>
+<div id="shade" hidden></div>
+<nav><div class="brand"><div class="medal"><i></i></div><strong>قالین کارخانہ</strong></div><button id="tabHome">ڈیش بورڈ</button><button id="tabWork">مزدور</button><button id="tabRep">رپورٹ</button><button id="tabLoom">کھڈیاں</button><button id="tabHist">روزانہ</button><button id="tabMonth">ماہانہ</button><button id="tabLog">سرگرمی کا ریکارڈ</button><button id="tabUsers">میرا اکاؤنٹ</button><div id="me"><b id="meName"></b><small id="meRole"></small><button type="button" id="out2">⇥ لاگ آؤٹ</button></div></nav>
+<div class="body">
+<div id="hist" hidden><h2 id="histTitle"></h2><div id="all"></div></div>
+<div id="loomPage" hidden><h2>کھڈی پر نیا قالین</h2>
+<form id="open"><input name="no" placeholder="کھڈی نمبر" required><input name="size" placeholder="سائز: چوڑائی x لمبائی (مثلاً 6x9)" required>
+<input name="quality" list="qualities" placeholder="کوالٹی" maxlength="40"><datalist id="qualities"></datalist>
+<label>کل کاغذ<input name="papers" type="number" min="1" value="18" required></label><label>ایک کاغذ میں وار<input name="per" type="number" min="1" value="24" required></label>
+<label>شروع کی تاریخ<input type="date" name="day" required></label><button>قالین کھولیں</button><p id="loomMsg"></p></form><div id="jobs"></div></div>
+<div id="workersPage" hidden><form id="add"><input id="n" placeholder="نئے مزدور کا نام" required><button>کھاتہ کھولیں</button></form>
+<input id="find" type="search" placeholder="🔍 مزدور تلاش کریں"><div id="workers"></div></div>
+<div id="repPage" hidden><p class="sub">رپورٹ چنیں، پھر PDF بنائیں یا پرنٹ کریں۔</p>
+<form id="repForm">
+<select id="rtype" aria-label="رپورٹ"><option value="month">ہر مہینے کی</option><option value="loom">ہر کھڈی کی</option><option value="worker">ہر مزدور کی</option></select>
+<label>مہینہ (خالی ہو تو سارا حساب)<input type="month" id="rmonth"></label>
+<div class="range"><label>اس تاریخ سے<input type="date" id="rfrom"></label><label>اس تاریخ تک<input type="date" id="rto"></label></div>
+<label class="chk"><input type="checkbox" id="rdetail" checked> تفصیلی فہرستیں شامل کریں</label>
+<div class="two"><button type="button" id="print">پرنٹ کریں</button><button type="button" id="pdf">PDF بنائیں</button></div><p id="pdfMsg"></p>
+<details class="own"><summary>سرنامہ تبدیل کریں</summary><input id="hname" maxlength="50" placeholder="کارخانے کا نام"><input id="hsub" maxlength="70" placeholder="پتا / فون نمبر"><button type="button" id="hsave">محفوظ کریں</button></details>
+</form><div id="preview"></div></div>
+<div id="usersPage" hidden>
+<p id="who2" class="row total"></p>
+<h2>پاس ورڈ تبدیل کریں</h2><form id="changePass">
+<label>موجودہ پاس ورڈ<input id="oldpass" data-secret type="password" autocomplete="current-password" required></label>
+<label>نیا پاس ورڈ<input id="newpass" data-secret type="password" autocomplete="new-password" required></label>
+<p class="sub">کم از کم 8 حروف یا ہندسے۔ ایک ہی ہندسہ بار بار یا 12345678 جیسی ترتیب نہ ہو۔</p>
+<label>نیا پاس ورڈ دوبارہ<input id="newpass2" data-secret type="password" autocomplete="new-password" required></label>
+<button>پاس ورڈ تبدیل کریں</button><p id="pwMsg" role="alert"></p></form>
+<div class="own">
+<h2>یوزر <small id="count"></small></h2><form id="addUser"><input id="uname" placeholder="یوزر کا نام" maxlength="30" required><input id="ucode" type="password" autocomplete="new-password" placeholder="اس کا پاس ورڈ (کم از کم 8)" required><select id="urole" aria-label="اختیار"><option value="staff">منشی — کام اور ادائیگی درج کرے</option><option value="viewer">صرف دیکھ سکے</option></select><button>یوزر شامل کریں</button><p id="uMsg"></p></form><div id="users"></div>
+<h2>بیک اپ</h2><div class="row"><label>آپ کا Gmail<input id="gmail" type="email" dir="ltr" placeholder="name@gmail.com" autocomplete="email"></label><button type="button" id="mailBackup">📧 Gmail پر بیک اپ بھیجیں</button><a id="mailLink" hidden>Gmail کھولیں، پھر Downloads والی فائل ساتھ لگائیں</a><button type="button" id="backup">خفیہ بیک اپ بنائیں</button><p id="bMsg"></p><label>بیک اپ فائل<input type="file" id="restore" accept=".json,.txt,application/json,text/plain"></label><input id="bpass" type="password" placeholder="بیک اپ بناتے وقت کا مالک پاس ورڈ"><button type="button" id="doRestore">واپس لائیں</button></div>
+<h2>خفیہ جملہ بدلیں</h2><form id="setword"><input id="newword" type="password" placeholder="نیا خفیہ جملہ (کم از کم 10)" required><button>محفوظ کریں</button><p id="recMsg"></p></form>
+</div></div>
+<div id="logPage" hidden><h2>سرگرمی کا ریکارڈ</h2><p class="sub">ہر داخلہ اور تبدیلی، تاریخ اور وقت کے ساتھ (پاکستان کا وقت)۔ آخری 500 اندراج۔</p><input id="logFind" type="search" placeholder="🔍 سرگرمی تلاش کریں"><div id="logList"></div></div>
+<div id="home">
+<div class="hello"><b id="hi"></b><small id="todayText"></small></div>
+<div class="quick"><button type="button" id="qWorker">＋ نیا مزدور</button><button type="button" id="qLoom">＋ نیا قالین</button></div>
+<div id="remind" class="row">کافی دن سے بیک اپ نہیں بنا۔ <button type="button" id="quickBackup">ابھی بیک اپ بنائیں</button></div>
+<div id="dash"></div>
+<div class="range"><label>اس تاریخ سے<input type="date" id="from"></label><label>اس تاریخ تک<input type="date" id="to"></label></div>
+<h2>جن کے پیسے رہتے ہیں</h2><div id="owed"></div>
+<h2>چلتی ہوئی کھڈیاں</h2><div id="running"></div>
+<h2>کھڈی کے حساب سے</h2><div id="looms"></div>
+
+
+</div>
+<div id="acc" hidden>
+<button id="back">تمام مزدور</button>
+<h2 id="name"></h2>
+<p class="total" id="t"></p>
+<label>اس تاریخ سے<input type="date" id="afrom"></label><label>اس تاریخ تک (خالی ہو تو آج تک)<input type="date" id="ato"></label>
+<div id="summary" class="row"></div>
+
+<div class="seg"><button type="button" id="segWork">کام درج کریں</button><button type="button" id="segPay">ادائیگی دیں</button></div>
+<form id="work"><input name="design" placeholder="قالین / ڈیزائن"><label>کھڈی<select name="loom" id="pick" style="width:100%;font:inherit"></select></label><input name="paper" placeholder="کاغذ نمبر"><input name="warp" placeholder="وار نمبر"><input name="done" placeholder="مکمل کام (انچ / مربع فٹ)"><input name="note" placeholder="دستخط / نوٹس"><input id="size" list="sizes" placeholder="قالین کا سائز (مثلاً 6x9)" required><datalist id="sizes"></datalist>
+<input id="s" type="number" step="any" min="0" placeholder="کتنے وار بنے" required>
+<label>اس سائز کا ریٹ (روپے فی وار)<input id="rate" type="number" step="any" min="1" value="70" required></label><label>تاریخ<input type="date" name="day" required></label><p class="preview" id="wPrev"></p><button>کام درج کریں</button></form>
+<form id="pay"><button type="button" id="full">پورا بقایا رقم کے خانے میں لکھیں</button><input id="m" type="number" step="any" min="1" placeholder="ادا کی گئی رقم (روپے)" required><input id="why" placeholder="رقم کس لیے دی؟ (اختیاری)"><label>تاریخ<input type="date" name="day" required></label><p class="preview" id="pPrev"></p><button>ادائیگی درج کریں</button></form>
+<h2>ریکارڈ شیٹ</h2><p id="span"></p><div style="overflow-x:auto"><table id="sheet"></table></div>
+<div id="list"></div>
+<h2>واٹس ایپ</h2>
+<form id="phoneForm"><input id="phone" type="tel" dir="ltr" maxlength="16" placeholder="03001234567"><button>فون نمبر محفوظ کریں</button></form>
+<a id="wa" target="_blank" rel="noopener">واٹس ایپ پر حساب بھیجیں</a>
+<button id="drop">یہ کھاتہ ختم کریں</button>
+</div>
+</div>
+<div id="bar"></div>
+<div id="toast" role="status" hidden><span></span><button type="button" hidden>واپس لائیں</button></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+let d={},cur=null,hist=false,sureDrop=false;
+const num=v=>Number(v).toLocaleString('en-US',{maximumFractionDigits:2});
+let toastT;
+function toast(msg,undo){const t=$('toast'),b=t.querySelector('button');t.querySelector('span').textContent=msg;b.hidden=!undo;b.onclick=()=>{t.hidden=true;undo()};t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,6000)}
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=typeof text==='string'?text.replace(/،/g,'\u200F،\u200F'):text;if(cls)e.className=cls;return e}
+const due=n=>d[n].reduce((t,x)=>t+x.w-x.p,0);
+const money=v=>v<0?'اضافی دیے: '+num(-v)+' روپے':'بقایا: '+num(v)+' روپے';
+function card(n,x){const r=el('div','','row');if(n)r.append(el('div',n,'total'));r.append(el('div',x.text+(x.by?' (درج: '+x.by+')':'')),el('div',(x.w?'مزدوری: '+num(x.w)+' ':'')+(x.p?'ادا: '+num(x.p)+' ':'')+'روپے، تاریخ: '+x.date));return r}
+let who=null,page='',loomTab=false,jobs=[];
+const saveJobs=()=>save();
+function drawLooms(){
+const sel=$('pick'),old=sel.value;sel.textContent='';
+const none=el('option','کھڈی کے بغیر');none.value='';sel.append(none);
+jobs.filter(j=>!j.end).forEach(j=>{const o=el('option','کھڈی '+j.no+' ('+j.size+(j.quality?'، '+j.quality:'')+')');o.value=j.no;o.dataset.job=j.id;sel.append(o)});sel.value=old;
+$('jobs').textContent='';$('running').textContent='';
+const q=j=>j.quality?'، کوالٹی: '+j.quality:'';
+$('qualities').textContent='';new Set(jobs.map(j=>j.quality).filter(Boolean)).forEach(v=>{const o=el('option','');o.value=v;$('qualities').append(o)});
+if(!jobs.some(j=>!j.end))$('running').append(el('div','ابھی کوئی کھڈی نہیں چل رہی، "کھڈیاں" میں قالین کھولیں','row'));
+[...jobs].sort((a,b)=>!!a.end-!!b.end).forEach(j=>{
+const list=[];Object.keys(d).forEach(n=>d[n].forEach(x=>{if(x.k&&x.k.job==j.id)list.push([n,x])}));
+const war=list.reduce((t,e)=>t+(e[1].v||0),0),money=list.reduce((t,e)=>t+e[1].w,0),who={};
+list.forEach(([n,x])=>{const w=who[n]=who[n]||[0,0];w[0]+=x.v||0;w[1]+=x.w});
+const g=el('details','','row');
+g.append(el('summary','کھڈی '+j.no+'، '+j.size+q(j)+'، '+(j.end?'ختم':'جاری'),'total'),
+el('div','شروع: '+j.start+(j.end?'، ختم: '+j.end:'')),
+el('div','کاغذ لگے: '+(+(war/j.per).toFixed(2))+' / '+j.papers+'، وار: '+war+' / '+j.papers*j.per),
+el('div','مزدوری لگی: '+money+' روپے، مزدور: '+Object.keys(who).length));
+Object.entries(who).forEach(([n,w])=>g.append(el('div',n+': '+w[0]+' وار، '+w[1]+' روپے')));
+if(!j.end){const c=el('details','','loom'),pct=Math.min(100,Math.round(war/(j.papers*j.per)*100)),bar=el('progress','');bar.max=100;bar.value=pct;
+const s=el('summary','');s.append(el('b',j.size),el('span','کھڈی '+j.no+' — '+pct+'%'),el('span',j.quality?'کوالٹی: '+j.quality:''),bar);
+c.append(s,el('div','وار: '+war+' / '+j.papers*j.per+'، باقی: '+Math.max(0,j.papers*j.per-war)),el('div','کاغذ: '+(+(war/j.per).toFixed(2))+' / '+j.papers),el('div','مزدوری لگی: '+money+' روپے، شروع: '+j.start));
+Object.entries(who).forEach(([n,w])=>c.append(el('div',n+': '+w[0]+' وار، '+w[1]+' روپے')));$('running').append(c)}
+if(!j.end){const b=el('button','قالین ختم کریں');let sure=false;b.onclick=()=>{if(!sure){sure=true;b.textContent='پکا ختم ہو گیا؟';return}if(!can('write'))return;j.end=new Date().toLocaleDateString('en-GB');note('قالین ختم: کھڈی '+j.no);saveJobs();show()};g.append(b)}
+g.append(pdfButton('کھڈی '+j.no+' — '+j.size+q(j),list));$('jobs').append(g)});
+}
+function show(){
+queueMicrotask(extras);
+$('title').textContent=page==='log'?'سرگرمی کا ریکارڈ':page==='users'?'میرا اکاؤنٹ':page==='report'?'رپورٹ':page==='workers'&&cur===null?'مزدور':loomTab?'کھڈیاں':hist==='month'?'ماہانہ کھاتہ':hist?'روزانہ کھاتہ':cur!==null?'مزدور کا کھاتہ':'ڈیش بورڈ';
+['tabLog','tabUsers','tabHome','tabWork','tabRep','tabLoom','tabHist','tabMonth'].forEach(i=>$(i).classList.toggle('on',i===(page==='log'?'tabLog':page==='users'?'tabUsers':page==='workers'?'tabWork':page==='report'?'tabRep':loomTab?'tabLoom':hist==='month'?'tabMonth':hist?'tabHist':'tabHome')));
+drawer(false);
+$('hist').hidden=!hist;$('histTitle').textContent=hist==='month'?'ماہانہ کھاتہ':'روزانہ کا کھاتہ';$('loomPage').hidden=!loomTab;$('home').hidden=hist||loomTab||!!page||cur!==null;$('acc').hidden=hist||loomTab||page==='report'||cur===null;$('workersPage').hidden=page!=='workers'||cur!==null;$('repPage').hidden=page!=='report';$('usersPage').hidden=page!=='users';$('logPage').hidden=page!=='log';
+renderUsers();
+drawLooms();
+let earn=0,paid=0,left=0,extra=0;
+$('workers').textContent='';$('all').textContent='';
+const all=[];
+Object.keys(d).forEach(n=>{
+d[n].forEach(x=>{earn+=x.w;paid+=x.p;all.push([n,x])});
+const v=due(n);if(v>0)left+=v;else extra-=v;
+const r=el('div','','row'),b=el('button',n);b.onclick=()=>{cur=n;sureDrop=false;$('afrom').value=$('ato').value='';show()};const top=el('div','','top');top.append(el('span',n.trim().charAt(0),'av'),b);r.append(top,el('div','مزدوری: '+num(d[n].reduce((t,x)=>t+x.w,0))+'، ادا: '+num(d[n].reduce((t,x)=>t+x.p,0))+' روپے'),el('div',money(v),'badge'+(v<=0?' ok':'')));$('workers').append(r)});
+const when=x=>Date.parse(x.date.split('/').reverse().join('-'))||0;
+const days={};
+all.sort((a,b)=>when(b[1])-when(a[1])||(b[1].id||0)-(a[1].id||0)).forEach(e=>{const k=hist==='month'?e[1].date.slice(3):e[1].date;(days[k]=days[k]||[]).push(e)});
+const wars=x=>x.v||(x.w&&+(x.text.match(/([\d.]+) وار/)||[])[1])||0;
+const sum=(list,f)=>list.reduce((t,e)=>t+f(e[1]),0);
+const line=list=>'وار: '+num(sum(list,wars))+'، مزدوری: '+num(sum(list,x=>x.w))+'، ادا: '+num(sum(list,x=>x.p));
+Object.entries(days).forEach(([day,list])=>{const g=el('details','','row');g.append(el('summary',day+' — '+line(list),'total'));g.append(pdfButton((hist==='month'?'ماہانہ کھاتہ ':'روزانہ کھاتہ ')+day,list));list.forEach(([n,x])=>g.append(card(n,x)));$('all').append(g)});
+const iso=x=>x.date.split('/').reverse().join('-'),f=$('from').value,t=$('to').value;
+const inR=x=>(!$('afrom').value||iso(x)>=$('afrom').value)&&(!$('ato').value||iso(x)<=$('ato').value);
+const range=all.filter(e=>(!f||iso(e[1])>=f)&&(!t||iso(e[1])<=t));
+$('dash').textContent='';
+[['کل مزدور',Object.keys(d).length],['وار (منتخب تاریخیں)',sum(range,wars)],['مزدوری (منتخب تاریخیں)',sum(range,x=>x.w)],['ادا شدہ (منتخب تاریخیں)',sum(range,x=>x.p)],['کل بقایا (آج تک)',left],['کل اضافی دیے (آج تک)',extra]].forEach(([k,v])=>{const c=el('div','','row');c.append(el('small',k),el('strong',num(v)));$('dash').append(c)});
+const looms={};range.forEach(e=>{if(e[1].w){const k=(e[1].k&&e[1].k.loom)||'بغیر نمبر';(looms[k]=looms[k]||[]).push(e)}});
+$('looms').textContent='';
+Object.entries(looms).forEach(([k,list])=>{const g=el('details','','row');g.append(el('summary','کھڈی '+k+' — '+line(list),'total'));g.append(pdfButton('کھڈی '+k,list));list.forEach(([n,x])=>g.append(card(n,x)));$('looms').append(g)});
+renderReport();
+$('owed').textContent='';
+Object.keys(d).filter(n=>due(n)>0).sort((a,b)=>due(b)-due(a)).forEach(n=>{let paid=d[n].reduce((t,x)=>t+x.p,0),since='';
+[...d[n]].filter(x=>x.w).sort((a,b)=>when(a)-when(b)).some(x=>{paid-=x.w;if(paid<0){since=x.date;return true}return false});
+const r=el('div','','row'),b=el('button',n);b.onclick=()=>{cur=n;sureDrop=false;$('afrom').value=$('ato').value='';show()};const top=el('div','','top');top.append(el('span',n.trim().charAt(0),'av'),b,el('span',num(due(n))+' روپے','badge'));r.append(top,el('div',since+' سے باقی'));$('owed').append(r)});
+if(!$('owed').childElementCount)$('owed').append(el('div','کسی کے پیسے باقی نہیں','row'));
+if(cur===null)return;
+const mine=all.filter(e=>e[0]===cur&&inR(e[1]));
+$('summary').textContent='';$('summary').append(pdfButton('مزدور کا کھاتہ — '+cur,[...mine].reverse()));
+['کل وار: '+num(sum(mine,wars)),'کل مزدوری: '+num(sum(mine,x=>x.w))+' روپے','کل ادا شدہ: '+num(sum(mine,x=>x.p))+' روپے','کھڈیاں: '+([...new Set(mine.map(e=>e[1].k&&e[1].k.loom).filter(Boolean))].join('، ')||'کوئی نہیں'),'کل اندراج: '+mine.length].forEach(s=>$('summary').append(el('div',s)));
+$('name').textContent=cur+' کا کھاتہ';
+$('t').textContent=money(due(cur));
+$('drop').textContent=sureDrop?'پکا ختم کریں؟ سارا ریکارڈ مٹ جائے گا':'یہ کھاتہ ختم کریں';
+$('list').textContent='';
+
+const rows=d[cur].filter(x=>x.k&&inR(x)).sort((a,b)=>when(a)-when(b));
+$('span').textContent=rows.length?'پہلا کام: '+rows[0].date+'، آخری کام: '+rows[rows.length-1].date:'ان تاریخوں میں کوئی کام درج نہیں';
+$('sheet').textContent='';
+const tr=(cells,tag)=>{const r=el('tr','');cells.forEach(c=>r.append(el(tag,c||'')));$('sheet').append(r)};
+tr(['نمبر','تاریخ','کاغذ نمبر','وار نمبر','مکمل کام','ڈیزائن','کھڈی','دستخط / نوٹس'],'th');
+rows.forEach((x,i)=>tr([i+1,x.date,x.k.paper,x.k.warp,x.k.done,x.k.design,x.k.loom,x.k.note],'td'));
+d[cur].filter(inR).sort((a,b)=>when(a)-when(b)).forEach(x=>{const r=card('',x),b=el('button','حذف کریں');let sure=false;
+b.onclick=()=>{if(!can('owner'))return;if(!sure){sure=true;b.textContent='پکا حذف کریں؟';return}const n=cur,i=d[n].indexOf(x);d[n].splice(i,1);note('اندراج حذف: '+n+' — '+(x.p||x.w)+' روپے');save();show();toast('اندراج حذف ہو گیا',()=>{if(d[n]){d[n].splice(i,0,x);save();show()}})};
+if(can('owner')){const ed=el('button','ترمیم');ed.type='button';ed.className='soft';b.className='danger';ed.onclick=()=>editEntry(x,r);r.append(ed,b)}$('list').prepend(r)});
+}
+$('tabHome').onclick=()=>{page='';loomTab=false;hist=false;cur=null;show()};
+$('tabMonth').onclick=()=>{page='';loomTab=false;hist='month';cur=null;show()};
+$('tabHist').onclick=()=>{page='';loomTab=false;hist='day';show()};
+$('drop').onclick=()=>{if(!can('owner'))return;if(!sureDrop){sureDrop=true;show();return}note('کھاتہ ختم: '+cur);delete d[cur];delete phones[cur];cur=null;sureDrop=false;save();show()};
+function entry(e,o){e.preventDefault();if(!can('write')||cur===null)return;o.id=Date.now();o.by=who;o.date=e.target.day.value.split('-').reverse().join('/');d[cur].push(o);note((o.p?'ادائیگی '+o.p:'کام '+o.w)+' روپے — '+cur);e.target.reset();today();show();save().then(ok=>ok&&toast(o.p?'ادائیگی درج ہو گئی':'کام درج ہو گیا'));preview()}
+$('add').onsubmit=e=>{e.preventDefault();const n=$('n').value.trim();if(!can('write')||!n||n==='__proto__')return;if(!Object.hasOwn(d,n))note('نیا کھاتہ: '+n);if(!Object.hasOwn(d,n))d[n]=[];cur=n;e.target.reset();show();save()};
+$('work').onsubmit=e=>{const s=+$('s').value;const z=$('size').value.trim().toLowerCase().replace(/\s+/g,''),r=+$('rate').value;if(!can('write')){e.preventDefault();return}rates[z]=r;
+entry(e,{text:'سائز: '+z+'، '+s+' وار، ریٹ: '+r,w:s*r,v:s,p:0,k:Object.fromEntries(['design','loom','paper','warp','done','note'].map(n=>[n,e.target[n].value.trim()]).concat([['job',(e.target.loom.selectedOptions[0]||{}).dataset?.job||'']]))});$('rate').value=70;sizes()};
+const rates={};
+function sizes(){$('sizes').textContent='';Object.keys(rates).forEach(z=>{const o=el('option','');o.value=z;$('sizes').append(o)})}
+sizes();
+$('size').oninput=()=>{$('rate').value=rates[$('size').value.trim().toLowerCase().replace(/\s+/g,'')]||70};
+$('pay').onsubmit=e=>entry(e,{text:'ادائیگی'+($('why').value.trim()?': '+$('why').value.trim():''),w:0,p:+$('m').value});
+const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('qaleen'+s)))].join('.');
+function today(){const t=new Date(),v=new Date(t-t.getTimezoneOffset()*60000).toISOString().slice(0,10);document.querySelectorAll('[name=day]').forEach(i=>i.value=v)}
+today();
+$('afrom').onchange=$('ato').onchange=$('from').onchange=$('to').onchange=show;
+$('tabLoom').onclick=()=>{page='';loomTab=true;hist=false;cur=null;show()};
+$('open').onsubmit=e=>{e.preventDefault();const f=e.target,no=f.no.value.trim();if(!can('write'))return;
+if(jobs.some(j=>!j.end&&j.no===no)){$('loomMsg').textContent='اس کھڈی پر قالین پہلے سے جاری ہے، پہلے اسے ختم کریں';return}
+jobs.push({id:Date.now(),no,quality:f.quality.value.trim(),size:f.size.value.trim().toLowerCase().replace(/\s+/g,''),papers:+f.papers.value,per:+f.per.value,start:f.day.value.split('-').reverse().join('/')});
+$('loomMsg').textContent='';saveJobs();f.reset();today();show()};
+$('pick').onchange=()=>{const j=jobs.find(j=>j.id==($('pick').selectedOptions[0].dataset.job));if(j){$('size').value=j.size;$('size').oninput()}};
+function drawer(o){document.body.classList.toggle('open',o);$('shade').hidden=!o}
+$('menu').onclick=()=>drawer(true);$('shade').onclick=()=>drawer(false);
+$('tabWork').onclick=()=>{page='workers';hist=false;loomTab=false;cur=null;show()};
+$('tabRep').onclick=()=>{page='report';hist=false;loomTab=false;cur=null;show()};
+function pdfButton(title,list){const b=el('button','PDF بنائیں');b.type='button';
+b.onclick=()=>makePdf(title,[['تاریخ','مزدور','تفصیل','مزدوری','ادا'],...list.map(([n,x])=>[x.date,n,x.text,x.w,x.p].map(String)),['ٹوٹل','','',String(list.reduce((t,e)=>t+e[1].w,0)),String(list.reduce((t,e)=>t+e[1].p,0))]],s=>b.textContent=s,[1.2,1.2,2.6,.8,.8]);return b}
+
+$('tabUsers').onclick=()=>{page='users';hist=false;loomTab=false;cur=null;show()};
+$('full').onclick=()=>{$('m').value=Math.max(0,due(cur))||'';preview()};
+async function saver(){if(window.claude)return await window.claude.use('downloads');
+return{save:async({filename,data})=>{const a=el('a','');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'application/json'}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}}}
+function preview(){const w=+$('s').value*+$('rate').value,m=+$('m').value;
+$('wPrev').textContent=w>0?'مزدوری بنے گی: '+num(w)+' روپے':'';
+$('pPrev').textContent=m>0&&cur!==null&&d[cur]?'ادائیگی کے بعد '+money(due(cur)-m):''}
+['s','rate','m','size'].forEach(i=>$(i).addEventListener('input',preview));
+let pane='work';
+function setPane(p){pane=p;$('work').hidden=p!=='work';$('pay').hidden=p!=='pay';$('segWork').classList.toggle('on',p==='work');$('segPay').classList.toggle('on',p==='pay')}
+$('segWork').onclick=()=>setPane('work');$('segPay').onclick=()=>setPane('pay');setPane('work');
+const tabs=[['tabHome','⌂','ڈیش بورڈ'],['tabWork','👷','مزدور'],['tabLoom','▦','کھڈیاں'],['tabHist','🗓','روزانہ'],['tabRep','📊','رپورٹ']];
+tabs.forEach(([id,icon,label])=>{const b=el('button','');b.type='button';b.dataset.tab=id;b.append(el('span',icon),label);b.onclick=()=>{$(id).click();scrollTo(0,0)};$('bar').append(b)});
+function filter(){const q=$('find').value.trim();[...$('workers').children].forEach(r=>r.hidden=!r.querySelector('button').textContent.replace(/\u200F/g,'').includes(q))}
+$('find').oninput=filter;
+function extras(){
+greet();
+[...$('bar').children].forEach(b=>b.classList.toggle('on',$(b.dataset.tab).classList.contains('on')));
+filter();
+const has=Object.values(d).some(l=>l.length);
+$('remind').hidden=!has||Date.now()-(read('qaleenBackupAt')||0)<7*864e5;
+if(cur===null||!d[cur])return;
+$('t').classList.toggle('clear',due(cur)<=0);
+const l=d[cur],total=k=>l.reduce((t,x)=>t+(x[k]||0),0);
+const ph=(phones[cur]||'').replace(/\D/g,'').replace(/^00/,'').replace(/^0/,'92');
+if(document.activeElement!==$('phone'))$('phone').value=phones[cur]||'';
+$('wa').href='https://wa.me/'+ph+'?text='+encodeURIComponent(['*قالین کارخانہ*','مزدور: '+cur,'تاریخ: '+new Date().toLocaleDateString('en-GB'),'کل وار: '+num(total('v')),'کل مزدوری: '+num(total('w'))+' روپے','کل ادا: '+num(total('p'))+' روپے',money(due(cur))].join('\n'));
+preview()}
+$('phoneForm').onsubmit=e=>{e.preventDefault();if(!can('write')||cur===null)return;const v=$('phone').value.trim();if(v&&!/^\+?\d{10,15}$/.test(v.replace(/[\s-]/g,'')))return toast('درست فون نمبر لکھیں');phones[cur]=v;note('فون نمبر بدلا: '+cur);save().then(ok=>ok&&toast('فون نمبر محفوظ ہو گیا'));extras()};
+function editEntry(x,row){if(!can('owner')||row.querySelector('form'))return;const f=el('form',''),n=cur;
+const field=(label,type,val)=>{const l=el('label',label),i=el('input','');i.type=type;i.value=val;i.required=true;if(type==='number'){i.step='any';i.min=0}l.append(i);f.append(l);return i};
+const day=field('تاریخ','date',x.date.split('/').reverse().join('-'));
+let war,rate,amt;
+if(x.v!==undefined){war=field('وار','number',x.v);rate=field('ریٹ (فی وار)','number',x.v?+(x.w/x.v).toFixed(4):(x.text.match(/ریٹ: ([\d.]+)/)||[0,70])[1])}
+else amt=field(x.p?'ادا کی گئی رقم':'مزدوری','number',x.p||x.w);
+const cancel=el('button','منسوخ');cancel.type='button';cancel.onclick=()=>f.remove();f.append(el('button','تبدیلی محفوظ کریں'),cancel);
+f.onsubmit=e=>{e.preventDefault();if(!can('owner')||!d[n]||!d[n].includes(x))return;const before=x.p||x.w;
+x.date=day.value.split('-').reverse().join('/');
+if(war){x.v=+war.value;x.w=x.v*+rate.value;x.text=x.text.replace(/[\d.]+ وار، ریٹ: [\d.]+/,x.v+' وار، ریٹ: '+(+rate.value))}else if(x.p)x.p=+amt.value;else x.w=+amt.value;
+note('اندراج درست کیا: '+n+' — '+before+' سے '+(x.p||x.w)+' روپے');show();save().then(ok=>ok&&toast('اندراج درست ہو گیا'))};
+row.append(f)}
+$('qWorker').onclick=()=>{$('tabWork').click();$('n').focus()};
+$('qLoom').onclick=()=>{$('tabLoom').click();$('open').elements.no.focus()};
+function greet(){$('hi').textContent=me?'السلام علیکم، '+me.name:'';$('todayText').textContent=me?new Date().toLocaleDateString('ur-PK',{timeZone:'Asia/Karachi',weekday:'long',day:'numeric',month:'long',year:'numeric'}):''}
+$('quickBackup').onclick=()=>$('backup').click();
+$('back').onclick=()=>{cur=null;show()};
+/* ===== سیکورٹی: ہر یوزر کا الگ پاس ورڈ، ریکارڈ AES-GCM سے خفیہ ===== */
+const ITER=310000,MAXU=6,ROLES={owner:'مالک',staff:'منشی (اندراج)',viewer:'صرف دیکھنے والا'};
+const LEGACY=['qaleen','qaleen2','qaleenJobs','qaleenRates','qaleenPin','qaleenWord','qaleenUsers','qaleenWait','qaleenPass'];
+let MK=null,me=null,phones={},log=[],saveQ=Promise.resolve(),busy=false,timer,away=0;
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>{u=new Uint8Array(u);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const derive=async(pass,salt)=>crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},await crypto.subtle.importKey('raw',enc.encode(pass.normalize()),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+const seal=async(key,bytes)=>{const iv=rnd(12);return{iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes))}};
+const unseal=(key,o)=>crypto.subtle.decrypt({name:'AES-GCM',iv:un(o.iv)},key,un(o.ct));
+const wrap=async(pass,raw)=>{const salt=rnd(16);return{salt:b64(salt),...await seal(await derive(pass,salt),raw)}};
+const unwrap=async(pass,w)=>new Uint8Array(await unseal(await derive(pass,un(w.salt)),w));
+const dataKey=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+let RAW=null;
+const vault=()=>read('qsec');
+const putVault=v=>localStorage.setItem('qsec',JSON.stringify(v));
+function save(){if(!MK)return Promise.resolve(false);const key=MK,text=JSON.stringify({d,jobs,rates,log,phones});
+return saveQ=saveQ.then(async()=>{try{localStorage.setItem('qdata',JSON.stringify(await seal(key,enc.encode(text))));return true}catch(e){toast('⚠ ریکارڈ محفوظ نہیں ہو سکا');return false}})}
+const nowPK=()=>new Date().toLocaleString('en-GB',{timeZone:'Asia/Karachi',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
+const device=()=>{const u=navigator.userAgent;return(/Edg/.test(u)?'Edge':/Firefox/.test(u)?'Firefox':/Chrome/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'براؤزر')+' — '+(/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iPhone':/Windows/.test(u)?'Windows':'کمپیوٹر')};
+function note(what){log.unshift({t:nowPK(),by:me?me.name:'—',what,dev:device()});log.length=Math.min(log.length,500)}
+function renderLog(){$('logList').textContent='';if(!me)return;const q=$('logFind').value.trim().toLowerCase();
+log.filter(l=>me.role==='owner'||l.by===me.name).filter(l=>!q||[l.t,l.by,l.what,l.dev].join(' ').toLowerCase().includes(q)).forEach(l=>{
+const m=l.what.match(/^(.*?)(?:: | — )(.*)$/),action=m?m[1]:l.what,rest=m?m[2].split(' — '):[],c=el('div','','row log');
+[['وقت',l.t],['کس نے',l.by],['کام',action],['کس کا',rest[0]],['تفصیل',rest[1]],['آلہ',l.dev]].forEach(([k,v])=>{if(v)c.append(el('span',k),el('div',v))});$('logList').append(c)});
+if(!$('logList').childElementCount)$('logList').append(el('div','کوئی سرگرمی نہیں ملی','row'))}
+const can=r=>!!me&&(me.role==='owner'||(r==='write'&&me.role==='staff'));
+const weak=p=>p.length<8?'پاس ورڈ کم از کم 8 حروف یا ہندسوں کا رکھیں':/^(.)\1+$/.test(p)||'01234567890123456789'.includes(p)||'98765432109876543210'.includes(p)?'یہ پاس ورڈ بہت آسان ہے':'';
+const say=(id,s)=>$(id).textContent=s;
+
+function lockScreen(msg){
+const v=vault(),setup=!v,old=!!read('qaleenPin');
+$('lockTitle').after($('msg'));$('msg').className='';$('lock').reset();$('setupBox').hidden=!setup;$('loginBox').hidden=setup;$('recBox').hidden=true;
+$('oldBox').hidden=!(setup&&old);
+document.querySelectorAll('[data-secret]').forEach(i=>i.type='password');document.querySelectorAll('.eye').forEach(x=>x.classList.remove('on'));
+say('lockTitle',setup?'نیا اکاؤنٹ':'لاگ اِن');
+say('msg',msg||(setup?'مالک کا اکاؤنٹ بنائیں':'اپنے اکاؤنٹ سے داخل ہوں'))}
+
+function lock(msg){
+MK=RAW=me=null;phones={};d={};jobs=[];log=[];Object.keys(rates).forEach(k=>delete rates[k]);cur=null;hist=false;loomTab=false;page='';sureR=false;
+clearTimeout(timer);$('toast').hidden=true;$('toast').querySelector('button').onclick=null;
+document.querySelector('main').hidden=true;$('lock').hidden=false;
+document.querySelectorAll('main form').forEach(f=>f.reset());['from','to','afrom','ato','rfrom','rto','rmonth','find','restore','bpass'].forEach(i=>$(i).value='');
+['wPrev','pPrev','bMsg','uMsg','pwMsg','recMsg'].forEach(i=>say(i,''));$('wa').removeAttribute('href');$('name').textContent=$('t').textContent=$('who2').textContent='';
+today();show();lockScreen(typeof msg==='string'?msg:'')}
+
+async function open_(raw,user){
+RAW=raw;MK=await dataKey(raw);const s=read('qdata');
+const o=s?JSON.parse(dec.decode(await unseal(MK,s))):{d:{},jobs:[],rates:{},log:[]};
+d=o.d;jobs=o.jobs;log=o.log||[];phones=o.phones||{};Object.assign(rates,o.rates);me={id:user.id,name:user.name,role:user.role};who=me.name;
+document.body.classList.remove('owner','staff','viewer');document.body.classList.add(me.role);
+$('lock').reset();$('lock').hidden=true;document.querySelector('main').hidden=false;$('who2').textContent=me.name+' · '+ROLES[me.role];
+sizes();today();show();idle()}
+
+function err(t){const m=$('msg'),box=['setupBox','loginBox','recBox'].map($).find(x=>!x.hidden);m.textContent='⚠ '+t;m.className='err';box.querySelector('button:not(.eye)').before(m);m.scrollIntoView({block:'center'})}
+async function setup(){
+const name=$('sname').value.trim(),p=$('spass').value,w=$('sword').value.trim(),oldPin=read('qaleenPin');
+if(oldPin){const x=$('oldpin').value,okPin=await hash(x)===oldPin,okWord=read('qaleenWord')&&await hash(x.trim())===read('qaleenWord');
+if(!okPin&&!okWord)return err('پرانا کوڈ یا خفیہ لفظ غلط ہے')}
+if(!name)return err('اپنا نام لکھیں');
+if(weak(p))return err(weak(p));
+if(p!==$('spass2').value)return err('دونوں پاس ورڈ ایک جیسے نہیں');
+if(w.length<10||w===p)return err('خفیہ جملہ کم از کم 10 حروف کا ہو اور پاس ورڈ سے مختلف ہو');
+const od=read('qaleen2')||{};
+if(!read('qaleen2'))(read('qaleen')||[]).forEach(x=>{(od[x.n]=od[x.n]||[]).push({text:'رنگ: '+x.c+'، سائز: '+x.s+' مربع فٹ',w:x.s*x.r,p:x.p,date:x.date})});
+const raw=rnd(32),id='u'+Date.now(),user={id,name,role:'owner'};
+const data={d:od,jobs:read('qaleenJobs')||[],rates:read('qaleenRates')||{},log:[{t:new Date().toLocaleString('en-GB'),by:name,what:'مالک کا اکاؤنٹ بنا'}]};
+const key=await dataKey(raw),box=await seal(key,enc.encode(JSON.stringify(data)));
+await unseal(key,box);
+localStorage.setItem('qdata',JSON.stringify(box));
+putVault({users:[{...user,...await wrap(p,raw),fails:0,until:0}],rec:await wrap(w,raw)});
+LEGACY.forEach(k=>localStorage.removeItem(k));
+await open_(raw,user)}
+
+async function login(){
+const v=vault(),typed=$('who').value.trim().normalize().toLowerCase(),u=v.users.find(x=>x.name.normalize().toLowerCase()===typed);
+if(!u){await derive($('pin').value,rnd(16));$('pin').value='';return err('یوزر نام یا پاس ورڈ غلط ہے')}
+const wait=u.until-Date.now();if(wait>0)return err('اکاؤنٹ بند ہے، '+Math.ceil(wait/60000)+' منٹ بعد کوشش کریں');
+let raw;try{raw=await unwrap($('pin').value,u)}catch(e){
+u.fails++;if(u.fails>=5)u.until=Date.now()+Math.min(60,5*2**(u.fails-5))*60000;putVault(v);$('pin').value='';
+return err(u.fails>=5?'بہت غلط کوششیں، اکاؤنٹ کچھ دیر کے لیے بند ہے':'یوزر نام یا پاس ورڈ غلط ہے')}
+const failed=u.fails;u.fails=0;u.until=0;putVault(v);
+await open_(raw,u);note('داخل ہوئے');save();show();if(failed){note('داخلے سے پہلے '+failed+' غلط کوششیں ہوئیں');save();toast('⚠ آپ کے نام پر '+failed+' غلط کوششیں ہوئی تھیں')}}
+
+async function recover(){
+const v=vault(),until=read('qrecWait')||0;if(Date.now()<until)return err('5 منٹ انتظار کریں');
+const p=$('rpass').value;if(weak(p))return err(weak(p));
+let raw;try{raw=await unwrap($('word').value.trim(),v.rec)}catch(e){localStorage.setItem('qrecWait',JSON.stringify(Date.now()+300000));return err('خفیہ جملہ غلط ہے، 5 منٹ بعد کوشش کریں')}
+const u=v.users.find(x=>x.role==='owner');Object.assign(u,await wrap(p,raw),{fails:0,until:0});putVault(v);
+await open_(raw,u);note('خفیہ جملے سے مالک کا پاس ورڈ بدلا');save()}
+
+async function guard(fn){if(busy)return;busy=true;document.body.classList.add('busy');
+try{if(!window.crypto||!crypto.subtle)say('msg','یہ براؤزر محفوظ لاگ اِن نہیں چلا سکتا، فائل Chrome میں کھولیں');else await fn()}
+catch(e){say('msg','مسئلہ آیا، دوبارہ کوشش کریں')}finally{busy=false;document.body.classList.remove('busy')}}
+$('lock').onsubmit=e=>{e.preventDefault();guard(!vault()?setup:$('recBox').hidden?login:recover)};
+$('forgot').onclick=()=>{$('recBox').hidden=false;$('loginBox').hidden=true;say('msg','صرف مالک: خفیہ جملہ اور نیا پاس ورڈ لکھیں')};
+$('cancelRec').onclick=()=>lockScreen();
+document.querySelectorAll('[data-secret]').forEach(i=>{const w=el('span','','pw'),b=el('button','','eye');b.type='button';b.setAttribute('aria-label','پاس ورڈ دکھائیں');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="cut" d="M4 20 20 4"/></svg>';i.replaceWith(w);w.append(i,b);
+b.onclick=()=>{const show=i.type==='password';i.type=show?'text':'password';b.classList.toggle('on',show)}});
+$('out').onclick=$('out2').onclick=()=>{if(me){note('لاگ آؤٹ کیا');save()}drawer(false);lock()};
+$('tabLog').onclick=()=>{page='log';hist=false;loomTab=false;cur=null;$('logFind').value='';show()};
+$('logFind').oninput=renderLog;
+const ICONS={tabHome:'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z',tabWork:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 3a4 4 0 0 1 0 8M22 21v-2a5 5 0 0 0-4-4.900',tabRep:'M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8',tabLoom:'M3 3h18v18H3zM8 3v18M12 3v18M16 3v18M3 12h18',tabHist:'M4 5h16v16H4zM4 10h16M8 2v5M16 2v5',tabMonth:'M4 20V10M10 20V4M16 20v-7M22 20H2',tabLog:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',tabUsers:'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2'};
+for(const[id,path]of Object.entries(ICONS))$(id).insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>');
+function idle(){clearTimeout(timer);timer=setTimeout(()=>lock('5 منٹ خاموشی کے بعد خود لاک ہو گیا'),300000)}
+['click','input','keydown','touchstart'].forEach(t=>addEventListener(t,()=>{if(me)idle()}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(me&&Date.now()-away>60000)lock()});
+addEventListener('storage',e=>{if(me&&(e.key==='qsec'||e.key==='qdata'))lock('دوسری جگہ تبدیلی ہوئی، دوبارہ داخل ہوں')});
+
+function renderUsers(){renderLog();$('meName').textContent=me?me.name:'';$('meRole').textContent=me?ROLES[me.role]:'';
+$('gmail').value=me&&me.role==='owner'?vault().mail||'':'';$('mailLink').hidden=true;
+$('users').textContent='';if(!me)return;
+if(me.role!=='owner')return;
+vault().users.forEach(u=>{const r=el('div','','row user');r.append(el('b',u.name),el('small',ROLES[u.role]+(u.until>Date.now()?' — بند':'')));
+if(u.id!==me.id){const x=el('button','ہٹائیں');x.type='button';let sure=false;x.onclick=()=>{if(!sure){sure=true;x.textContent='پکا ہٹائیں؟';return}
+const v=vault();v.users=v.users.filter(y=>y.id!==u.id);putVault(v);note('یوزر ہٹایا: '+u.name);save();show()};r.append(x)}$('users').append(r)});
+$('count').textContent=vault().users.length+' / '+MAXU;
+}
+
+$('addUser').onsubmit=e=>{e.preventDefault();guard(async()=>{if(!can('owner'))return;
+const name=$('uname').value.trim(),p=$('ucode').value,v=vault();
+if(v.users.length>=MAXU)return say('uMsg',MAXU+' یوزر پورے ہو چکے ہیں');
+if(!name||v.users.some(u=>u.name.toLowerCase()===name.toLowerCase()))return say('uMsg','یہ نام پہلے سے موجود ہے');
+if(weak(p))return say('uMsg',weak(p));
+const w=await wrap(p,RAW),n=vault();n.users.push({id:'u'+Date.now(),name,role:$('urole').value==='viewer'?'viewer':'staff',...w,fails:0,until:0});putVault(n);
+note('نیا یوزر: '+name);save();$('addUser').reset();say('uMsg','یوزر شامل ہو گیا');show()})};
+
+$('changePass').onsubmit=e=>{e.preventDefault();guard(async()=>{if(!me)return;
+const v=vault(),u=v.users.find(x=>x.id===me.id),p=$('newpass').value;
+try{await unwrap($('oldpass').value,u)}catch(x){return say('pwMsg','موجودہ پاس ورڈ غلط ہے')}
+if(weak(p))return say('pwMsg',weak(p));
+if(p!==$('newpass2').value)return say('pwMsg','دونوں نئے پاس ورڈ ایک جیسے نہیں');
+Object.assign(u,await wrap(p,RAW));putVault(v);note('اپنا پاس ورڈ بدلا');save();$('changePass').reset();say('pwMsg','پاس ورڈ بدل گیا')})};
+
+$('setword').onsubmit=e=>{e.preventDefault();guard(async()=>{if(!can('owner'))return;
+const w=$('newword').value.trim();if(w.length<10)return say('recMsg','کم از کم 10 حروف لکھیں');
+const x=await wrap(w,RAW),v=vault();v.rec=x;putVault(v);note('خفیہ جملہ بدلا');save();$('setword').reset();say('recMsg','محفوظ ہو گیا')})};
+
+async function backupText(){const u=vault().users.find(x=>x.id===me.id),box=await seal(MK,enc.encode(JSON.stringify({d,jobs,rates,log,phones})));
+return JSON.stringify({app:'qaleen',v:2,key:{salt:u.salt,iv:u.iv,ct:u.ct},box})}
+const stamp=()=>new Date().toISOString().slice(0,10);
+function backedUp(msg){localStorage.setItem('qaleenBackupAt',Date.now());$('remind').hidden=true;say('bMsg',msg)}
+async function download(text){const dl=await saver();if(!dl)throw 0;await dl.save({filename:'qaleen-backup-'+stamp()+'.json',data:text})}
+$('backup').onclick=async()=>{if(!can('owner'))return;try{await download(await backupText());backedUp('خفیہ بیک اپ فائل بھیج دی گئی');toast('بیک اپ فائل بن گئی')}catch(e){say('bMsg','بیک اپ محفوظ نہیں ہوا')}};
+$('mailBackup').onclick=async()=>{if(!can('owner'))return;const to=$('gmail').value.trim();
+if(!/^[^\s@?&#]+@[^\s@?&#]+\.[a-z]{2,}$/i.test(to))return say('bMsg','درست Gmail پتا لکھیں');
+const v=vault();v.mail=to;putVault(v);$('mailLink').hidden=true;
+try{const text=await backupText(),file=new File([text],'qaleen-backup-'+stamp()+'.txt',{type:'text/plain'});
+if(navigator.canShare&&navigator.canShare({files:[file]})){try{navigator.clipboard&&navigator.clipboard.writeText(to).catch(()=>{});
+await navigator.share({files:[file],title:'قالین کارخانہ بیک اپ '+stamp(),text:to});return say('bMsg','Gmail میں «To» کے خانے میں اپنا پتا ڈال کر Send دبائیں۔ بھیجنے کے بعد ہی بیک اپ محفوظ ہوگا')}catch(e){if(e.name==='AbortError')return say('bMsg','بھیجنا منسوخ ہوا')}}
+await download(text);$('mailLink').href='mailto:'+to+'?subject='+encodeURIComponent('قالین کارخانہ بیک اپ '+stamp());$('mailLink').hidden=false;say('bMsg','فائل Downloads میں بھیج دی ہے۔ نیچے سے Gmail کھولیں اور فائل ساتھ لگا کر بھیجیں')}
+catch(e){say('bMsg','بیک اپ نہیں بن سکا')}};
+let sureR=false;
+$('doRestore').onclick=()=>guard(async()=>{if(!can('owner'))return;const file=$('restore').files[0];if(!file)return say('bMsg','پہلے بیک اپ فائل چنیں');
+if(!sureR){sureR=true;return say('bMsg','موجودہ حساب بدل جائے گا۔ پکا کرنے کے لیے دوبارہ دبائیں')}sureR=false;
+try{let b=JSON.parse(await file.text());
+if(b.v===2){const raw=await unwrap($('bpass').value,b.key);b=JSON.parse(dec.decode(await unseal(await dataKey(raw),b.box)))}
+if(!b.d||!Array.isArray(b.jobs)||!Object.values(b.d).every(l=>Array.isArray(l)&&l.every(x=>typeof x.date==='string'&&typeof x.text==='string'&&Number.isFinite(x.w)&&Number.isFinite(x.p))))throw 0;
+if(!me)return;d=b.d;jobs=b.jobs;phones=b.phones||{};Object.assign(rates,b.rates||{});if(b.log)log=b.log;note('بیک اپ سے حساب واپس لایا گیا');save();sizes();cur=null;show();$('bpass').value='';say('bMsg','حساب واپس آ گیا')}
+catch(e){say('bMsg','فائل یا بیک اپ والا پاس ورڈ درست نہیں')}});
+/* ===== رپورٹ: سرنامہ، خلاصہ، جدولیں، صفحہ نمبر ===== */
+const FONT="'Noto Nastaliq Urdu',serif";
+function diamond(g,x,y,r,colors){colors.forEach((c,i)=>{const k=r*(1-i*.28);g.beginPath();g.moveTo(x,y-k);g.lineTo(x+k,y);g.lineTo(x,y+k);g.lineTo(x-k,y);g.closePath();g.fillStyle=c;g.fill()})}
+async function buildPages({title,meta=[],summary=[],sections=[]}){
+try{await Promise.all([document.fonts.load('28px '+FONT,'رپورٹ'),document.fonts.load('bold 28px '+FONT,'رپورٹ')])}catch(e){}
+const head=(vault()||{}).head||{},pages=[];let g,y;
+const text=(t,x,ty,size,o={})=>{g.font=(o.bold?'bold ':'')+size+'px '+FONT;t=String(t).replace(/،/g,'\u200F،\u200F');g.fillStyle=o.color||'#14202c';g.textAlign=o.align||'right';g.fillText(t,x,ty,o.max)};
+const page=()=>{const c=document.createElement('canvas');c.width=1240;c.height=1754;g=c.getContext('2d');pages.push(c);g.direction='rtl';g.textBaseline='middle';
+g.fillStyle='#fff';g.fillRect(0,0,1240,1754);g.globalAlpha=.05;diamond(g,620,900,380,['#8e1f2f','#e0b04a','#1f4e79']);g.globalAlpha=1;
+[110,1130].forEach(x=>diamond(g,x,110,62,['#8e1f2f','#e0b04a','#10233d']));
+text(head.name||'قالین کارخانہ',620,78,42,{bold:true,align:'center',max:840});
+if(head.sub)text(head.sub,620,150,24,{align:'center',max:840});
+g.fillStyle='#1f4e79';g.fillRect(60,200,1120,4);y=240};
+const room=h=>{if(y+h>1670){page();return true}return false};
+const wrap=(t,w)=>{const out=[''];String(t).split(' ').forEach(word=>{const i=out.length-1,n=out[i]?out[i]+' '+word:word;if(g.measureText(n).width>w&&out[i]&&out.length<3)out.push(word);else out[i]=n});return out};
+const row=(cells,wt,style)=>{const sum=wt.reduce((a,b)=>a+b,0),W=wt.map(w=>1120*w/sum);g.font='22px '+FONT;
+const lines=cells.map((c,i)=>wrap(c,W[i]-20)),h=20+Math.max(...lines.map(l=>l.length))*46;return{h,draw(){let right=1180;
+lines.forEach((l,i)=>{const x=right-=W[i];g.fillStyle=style==='head'?'#1f4e79':style==='total'?'#eef2f7':'#ffffffcc';g.fillRect(x,y,W[i],h);g.strokeStyle='#9aa8b8';g.strokeRect(x,y,W[i],h);
+l.forEach((line,k)=>text(line,x+W[i]/2,y+h/2+(k-(l.length-1)/2)*46,22,{align:'center',bold:!!style,color:style==='head'?'#fff':'#14202c',max:W[i]-12}))});y+=h}}};
+page();
+text(title,620,y+14,34,{bold:true,align:'center',max:1100});y+=80;
+meta.forEach(m=>{text(m,1180,y,24);y+=48});y+=10;
+summary.forEach(([k,v])=>{room(48);text(k,1180,y+20,24,{bold:true});text(v,600,y+20,24,{align:'left'});y+=48});
+sections.forEach(s=>{const wt=s.weights||s.head.map(()=>1),h=()=>row(s.head,wt,'head').draw();room(220);y+=30;text(s.title,1180,y+10,28,{bold:true});y+=50;h();
+(s.rows.length?s.rows:[['—',...s.head.slice(1).map(()=>'')]]).forEach(r=>{const x=row(r,wt);if(room(x.h))h();x.draw()});
+if(s.total){const x=row(s.total,wt,'total');if(room(x.h))h();x.draw()}});
+const when=nowPK();pages.forEach((c,i)=>{g=c.getContext('2d');text('تیار: \u2066'+when+'\u2069'+(me?' — '+me.name:''),1180,1712,18,{color:'#647283'});text('صفحہ '+(i+1)+' از '+pages.length,60,1712,18,{color:'#647283',align:'left'})});
+return pages}
+async function savePdf(pages,say){
+try{if(!window.jspdf){say('PDF کے لیے انٹرنیٹ چاہیے۔ «پرنٹ کریں» سے بھی PDF محفوظ کر سکتے ہیں');return}
+const dl=await saver();if(!dl){say('یہاں فائل محفوظ نہیں ہو سکتی');return}
+say('PDF بن رہی ہے…');const doc=new jspdf.jsPDF();pages.forEach((c,i)=>{if(i)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,210,297)});
+await dl.save({filename:'qaleen-report-'+new Date().toISOString().slice(0,10)+'.pdf',data:doc.output('blob')});say('PDF محفوظ کرنے کے لیے بھیج دی گئی')}
+catch(e){say('PDF محفوظ نہیں ہو سکی، دوبارہ کوشش کریں')}}
+async function makePdf(title,all,say,weights){const [head,...rows]=all,total=rows.pop();say('PDF بن رہی ہے…');
+await savePdf(await buildPages({title,sections:[{title:'تفصیل',head,rows,total,weights}]}),say)}
+
+function reportData(){
+const iso=x=>x.date.split('/').reverse().join('-'),m=$('rmonth').value,f=$('rfrom').value,t=$('rto').value,type=$('rtype').value;
+const list=Object.keys(d).flatMap(n=>d[n].map(x=>[n,x])).filter(([n,x])=>iso(x).startsWith(m)&&(!f||iso(x)>=f)&&(!t||iso(x)<=t)).sort((a,b)=>iso(a[1]).localeCompare(iso(b[1])));
+const war=x=>x.v||0,sum=(l,fn)=>l.reduce((a,e)=>a+fn(e[1]),0),rs=v=>num(v)+' روپے',wages=sum(list,x=>x.w),paid=sum(list,x=>x.p);
+const groups={};list.forEach(([n,x])=>{const k=type==='worker'?n:type==='month'?x.date.slice(3):x.k&&x.k.loom?'کھڈی '+x.k.loom:x.w?'بغیر کھڈی':null;if(k)(groups[k]=groups[k]||[]).push([n,x])});
+const loom=type==='loom',flat=Object.values(groups).flat();
+const cols=l=>[num(sum(l,war)),num(sum(l,x=>x.w)),...(loom?[String(new Set(l.map(e=>e[0])).size)]:[num(sum(l,x=>x.p)),num(sum(l,x=>x.w-x.p))])];
+const label=type==='worker'?'مزدور':type==='month'?'مہینہ':'کھڈی';
+const sections=[{title:label+' کے حساب سے',head:[label,'وار','مزدوری',...(loom?['مزدور']:['ادا','فرق'])],weights:loom?[2,1,1,1]:[2,1,1,1,1],rows:Object.entries(groups).map(([k,l])=>[k,...cols(l)]),total:['ٹوٹل',...cols(flat)]}];
+if($('rdetail').checked){
+const work=list.filter(e=>e[1].w),pays=list.filter(e=>e[1].p);
+sections.push({title:'کام کی تفصیل',head:['تاریخ','مزدور','تفصیل','وار','مزدوری'],weights:[1.2,1.2,2.8,.7,1],rows:work.map(([n,x])=>[x.date,n,x.text,num(war(x)),num(x.w)]),total:['ٹوٹل','','',num(sum(work,war)),num(wages)]},
+{title:'ادائیگیوں کی تفصیل',head:['تاریخ','مزدور','تفصیل','رقم'],weights:[1.2,1.4,2.8,1],rows:pays.map(([n,x])=>[x.date,n,x.text,num(x.p)]),total:['ٹوٹل','','',num(paid)]});
+const owed=Object.keys(d).filter(n=>due(n)>0).sort((a,b)=>due(b)-due(a));
+sections.push({title:'جن کے پیسے رہتے ہیں (آج تک)',head:['نمبر','مزدور','بقایا'],weights:[.6,3,1.4],rows:owed.map((n,i)=>[String(i+1),n,num(due(n))]),total:['','ٹوٹل',num(owed.reduce((a,n)=>a+due(n),0))]})}
+return{title:$('rtype').selectedOptions[0].textContent+' رپورٹ',meta:['مدت: '+(f||t?(f||'شروع')+' سے '+(t||'آج')+' تک':m||'سارا حساب')],
+summary:[['کل وار',num(sum(list,war))],['کل مزدوری',rs(wages)],['کل ادا شدہ',rs(paid)],['فرق (مزدوری − ادا)',rs(wages-paid)]],sections}}
+let pagesNow=[],repRun=0;
+async function renderReport(){const run=++repRun;
+if(!me||page!=='report'){pagesNow=[];$('preview').textContent='';return}
+const head=vault().head||{};if(document.activeElement!==$('hname'))$('hname').value=head.name||'';if(document.activeElement!==$('hsub'))$('hsub').value=head.sub||'';
+const pages=await buildPages(reportData());if(run!==repRun||!me)return;pagesNow=pages;$('preview').textContent='';
+pages.forEach((c,i)=>{const img=el('img','');img.src=c.toDataURL('image/png');img.alt='رپورٹ صفحہ '+(i+1);$('preview').append(img)})}
+$('rtype').onchange=$('rmonth').onchange=$('rfrom').onchange=$('rto').onchange=$('rdetail').onchange=renderReport;
+$('repForm').onsubmit=e=>e.preventDefault();
+$('pdf').onclick=async()=>{await renderReport();if(pagesNow.length)savePdf(pagesNow,s=>say('pdfMsg',s))};
+$('print').onclick=()=>{if(pagesNow.length)window.print()};
+$('hsave').onclick=()=>{if(!can('owner'))return;const v=vault();v.head={name:$('hname').value.trim(),sub:$('hsub').value.trim()};putVault(v);note('رپورٹ کا سرنامہ بدلا');save();renderReport();toast('سرنامہ محفوظ ہو گیا')};
+[...$('bar').children].forEach(b=>{const icon=$(b.dataset.tab).querySelector('svg'),old=b.querySelector('span');if(icon&&old)old.replaceWith(icon.cloneNode(true))});
+lock();
+</script>
+</body>
+</html>
