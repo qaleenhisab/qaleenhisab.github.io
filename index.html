@@ -175,7 +175,7 @@ button.soft{background:none;color:var(--pri2);border:1.5px solid var(--pri2)}
 <main hidden>
 <header><button id="menu" type="button" aria-label="مینو">☰</button><b id="title">ڈیش بورڈ</b><button id="out" type="button">لاگ آؤٹ</button></header>
 <div id="shade" hidden></div>
-<nav><div class="brand"><div class="medal"><i></i></div><strong>قالین کارخانہ</strong></div><button id="tabHome">ڈیش بورڈ</button><button id="tabWork">مزدور</button><button id="tabRep">رپورٹ</button><button id="tabLoom">کھڈیاں</button><button id="tabHist">روزانہ</button><button id="tabMonth">ماہانہ</button><button id="tabLog">سرگرمی کا ریکارڈ</button><button id="tabUsers">میرا اکاؤنٹ</button><div id="me"><b id="meName"></b><small id="meRole"></small><button type="button" id="out2">⇥ لاگ آؤٹ</button></div></nav>
+<nav><div class="brand"><div class="medal"><i></i></div><strong>قالین کارخانہ</strong></div><button id="tabHome">ڈیش بورڈ</button><button id="tabWork">مزدور</button><button id="tabLoom">کھڈیاں</button><button id="tabHist">روزانہ</button><button id="tabMonth">ماہانہ</button><button id="tabLog">سرگرمی کا ریکارڈ</button><button id="tabUsers">میرا اکاؤنٹ</button><button id="tabRep">رپورٹ</button><div id="me"><b id="meName"></b><small id="meRole"></small><button type="button" id="out2">⇥ لاگ آؤٹ</button></div></nav>
 <div class="body">
 <div id="hist" hidden><h2 id="histTitle"></h2><div id="all"></div></div>
 <div id="loomPage" hidden><h2>کھڈی پر نیا قالین</h2>
@@ -410,13 +410,13 @@ note('اندراج درست کیا: '+n+' — '+before+' سے '+(x.p||x.w)+' ر�
 row.append(f)}
 $('qWorker').onclick=()=>{$('tabWork').click();$('n').focus()};
 $('qLoom').onclick=()=>{$('tabLoom').click();$('open').elements.no.focus()};
-function greet(){$('hi').textContent=me?'السلام علیکم، '+me.name:'';$('todayText').textContent=me?new Date().toLocaleDateString('ur-PK',{timeZone:'Asia/Karachi',weekday:'long',day:'numeric',month:'long',year:'numeric'}):''}
+function fullName(x){return /^\s*(m|md|muhammad|mohammad|mohammed|ایم|محمد)?[\s.\-_]*(aslam|اسلم)\s*\d*\s*$/i.test(x)?'محمد اسلم':x} function greet(){$('hi').textContent=me?'السلام علیکم، '+fullName(me.name):'';$('todayText').textContent=me?new Date().toLocaleDateString('ur-PK',{timeZone:'Asia/Karachi',weekday:'long',day:'numeric',month:'long',year:'numeric'}):''}
 $('quickBackup').onclick=()=>$('backup').click();
 $('back').onclick=()=>{cur=null;show()};
 /* ===== سیکورٹی: ہر یوزر کا الگ پاس ورڈ، ریکارڈ AES-GCM سے خفیہ ===== */
 const ITER=310000,MAXU=6,ROLES={owner:'مالک',staff:'منشی (اندراج)',viewer:'صرف دیکھنے والا'};
 const LEGACY=['qaleen','qaleen2','qaleenJobs','qaleenRates','qaleenPin','qaleenWord','qaleenUsers','qaleenWait','qaleenPass'];
-let MK=null,me=null,phones={},log=[],saveQ=Promise.resolve(),busy=false,timer,away=0;
+let xt={},MK=null,me=null,phones={},log=[],saveQ=Promise.resolve(),busy=false,timer,away=0;
 const enc=new TextEncoder(),dec=new TextDecoder();
 const b64=u=>{u=new Uint8Array(u);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
 const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -430,7 +430,7 @@ const dataKey=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt',
 let RAW=null;
 const vault=()=>read('qsec');
 const putVault=v=>localStorage.setItem('qsec',JSON.stringify(v));
-function save(){if(!MK)return Promise.resolve(false);const key=MK,text=JSON.stringify({d,jobs,rates,log,phones});
+function save(){if(!MK)return Promise.resolve(false);const key=MK,text=JSON.stringify({d,jobs,rates,log,phones,xt});
 return saveQ=saveQ.then(async()=>{try{localStorage.setItem('qdata',JSON.stringify(await seal(key,enc.encode(text))));return true}catch(e){toast('⚠ ریکارڈ محفوظ نہیں ہو سکا');return false}})}
 const nowPK=()=>new Date().toLocaleString('en-GB',{timeZone:'Asia/Karachi',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
 const device=()=>{const u=navigator.userAgent;return(/Edg/.test(u)?'Edge':/Firefox/.test(u)?'Firefox':/Chrome/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'براؤزر')+' — '+(/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iPhone':/Windows/.test(u)?'Windows':'کمپیوٹر')};
@@ -453,7 +453,7 @@ say('lockTitle',setup?'نیا اکاؤنٹ':'لاگ اِن');
 say('msg',msg||(setup?'مالک کا اکاؤنٹ بنائیں':'اپنے اکاؤنٹ سے داخل ہوں'))}
 
 function lock(msg){
-MK=RAW=me=null;phones={};d={};jobs=[];log=[];Object.keys(rates).forEach(k=>delete rates[k]);cur=null;hist=false;loomTab=false;page='';sureR=false;
+MK=RAW=me=null;phones={};d={};jobs=[];log=[];xt={};document.getElementById('xt')?.remove();Object.keys(rates).forEach(k=>delete rates[k]);cur=null;hist=false;loomTab=false;page='';sureR=false;
 clearTimeout(timer);$('toast').hidden=true;$('toast').querySelector('button').onclick=null;
 document.querySelector('main').hidden=true;$('lock').hidden=false;
 document.querySelectorAll('main form').forEach(f=>f.reset());['from','to','afrom','ato','rfrom','rto','rmonth','find','restore','bpass'].forEach(i=>$(i).value='');
@@ -463,9 +463,9 @@ today();show();lockScreen(typeof msg==='string'?msg:'')}
 async function open_(raw,user){
 RAW=raw;MK=await dataKey(raw);const s=read('qdata');
 const o=s?JSON.parse(dec.decode(await unseal(MK,s))):{d:{},jobs:[],rates:{},log:[]};
-d=o.d;jobs=o.jobs;log=o.log||[];phones=o.phones||{};Object.assign(rates,o.rates);me={id:user.id,name:user.name,role:user.role};who=me.name;
+d=o.d;jobs=o.jobs;log=o.log||[];phones=o.phones||{};xt=o.xt||{};Object.assign(rates,o.rates);me={id:user.id,name:user.name,role:user.role};who=me.name;
 document.body.classList.remove('owner','staff','viewer');document.body.classList.add(me.role);
-$('lock').reset();$('lock').hidden=true;document.querySelector('main').hidden=false;$('who2').textContent=me.name+' · '+ROLES[me.role];
+$('lock').reset();$('lock').hidden=true;document.querySelector('main').hidden=false;$('who2').textContent=fullName(me.name)+' · '+ROLES[me.role];
 sizes();today();show();idle()}
 
 function err(t){const m=$('msg'),box=['setupBox','loginBox','recBox'].map($).find(x=>!x.hidden);m.textContent='⚠ '+t;m.className='err';box.querySelector('button:not(.eye)').before(m);m.scrollIntoView({block:'center'})}
@@ -523,7 +523,7 @@ function idle(){clearTimeout(timer);timer=setTimeout(()=>lock('5 منٹ خامو
 document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(me&&Date.now()-away>60000)lock()});
 addEventListener('storage',e=>{if(me&&(e.key==='qsec'||e.key==='qdata'))lock('دوسری جگہ تبدیلی ہوئی، دوبارہ داخل ہوں')});
 
-function renderUsers(){renderLog();$('meName').textContent=me?me.name:'';$('meRole').textContent=me?ROLES[me.role]:'';
+function renderUsers(){renderLog();$('meName').textContent=me?fullName(me.name):'';$('meRole').textContent=me?ROLES[me.role]:'';
 $('gmail').value=me&&me.role==='owner'?vault().mail||'':'';$('mailLink').hidden=true;
 $('users').textContent='';if(!me)return;
 if(me.role!=='owner')return;
@@ -552,7 +552,7 @@ $('setword').onsubmit=e=>{e.preventDefault();guard(async()=>{if(!can('owner'))re
 const w=$('newword').value.trim();if(w.length<10)return say('recMsg','کم از کم 10 حروف لکھیں');
 const x=await wrap(w,RAW),v=vault();v.rec=x;putVault(v);note('خفیہ جملہ بدلا');save();$('setword').reset();say('recMsg','محفوظ ہو گیا')})};
 
-async function backupText(){const u=vault().users.find(x=>x.id===me.id),box=await seal(MK,enc.encode(JSON.stringify({d,jobs,rates,log,phones})));
+async function backupText(){const u=vault().users.find(x=>x.id===me.id),box=await seal(MK,enc.encode(JSON.stringify({d,jobs,rates,log,phones,xt})));
 return JSON.stringify({app:'qaleen',v:2,key:{salt:u.salt,iv:u.iv,ct:u.ct},box})}
 const stamp=()=>new Date().toISOString().slice(0,10);
 function backedUp(msg){localStorage.setItem('qaleenBackupAt',Date.now());$('remind').hidden=true;say('bMsg',msg)}
@@ -572,7 +572,7 @@ if(!sureR){sureR=true;return say('bMsg','موجودہ حساب بدل جائے �
 try{let b=JSON.parse(await file.text());
 if(b.v===2){const raw=await unwrap($('bpass').value,b.key);b=JSON.parse(dec.decode(await unseal(await dataKey(raw),b.box)))}
 if(!b.d||!Array.isArray(b.jobs)||!Object.values(b.d).every(l=>Array.isArray(l)&&l.every(x=>typeof x.date==='string'&&typeof x.text==='string'&&Number.isFinite(x.w)&&Number.isFinite(x.p))))throw 0;
-if(!me)return;d=b.d;jobs=b.jobs;phones=b.phones||{};Object.assign(rates,b.rates||{});if(b.log)log=b.log;note('بیک اپ سے حساب واپس لایا گیا');save();sizes();cur=null;show();$('bpass').value='';say('bMsg','حساب واپس آ گیا')}
+if(!me)return;d=b.d;jobs=b.jobs;phones=b.phones||{};xt=b.xt||{};Object.assign(rates,b.rates||{});if(b.log)log=b.log;note('بیک اپ سے حساب واپس لایا گیا');save();sizes();cur=null;show();$('bpass').value='';say('bMsg','حساب واپس آ گیا')}
 catch(e){say('bMsg','فائل یا بیک اپ والا پاس ورڈ درست نہیں')}});
 /* ===== رپورٹ: سرنامہ، خلاصہ، جدولیں، صفحہ نمبر ===== */
 const FONT="'Noto Nastaliq Urdu',serif";
@@ -641,6 +641,74 @@ $('print').onclick=()=>{if(pagesNow.length)window.print()};
 $('hsave').onclick=()=>{if(!can('owner'))return;const v=vault();v.head={name:$('hname').value.trim(),sub:$('hsub').value.trim()};putVault(v);note('رپورٹ کا سرنامہ بدلا');save();renderReport();toast('سرنامہ محفوظ ہو گیا')};
 [...$('bar').children].forEach(b=>{const icon=$(b.dataset.tab).querySelector('svg'),old=b.querySelector('span');if(icon&&old)old.replaceWith(icon.cloneNode(true))});
 lock();
+
+;(()=>{
+const st=document.createElement('style');st.textContent=':is(#xt){position:fixed;inset:0;z-index:3;overflow:auto;background:var(--bg,#f5f0e8);color:var(--ink,#1b2a3a);padding:0 10px 60px;line-height:2.3}\n#xt .head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;margin:0 -10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;background:linear-gradient(135deg,#132c4c,#245a8c);color:#fff;border-bottom:4px solid var(--gold,#d9a93c)}\n#xt .about{text-align:center;color:var(--mut,#667);font-size:.85rem}\n#xt button,#xt input,#xt select{font:inherit;width:auto;margin:0;border-radius:10px;border:1px solid #d9a93c;padding:2px 8px;background:var(--card,#fff);color:var(--ink,#1b2a3a);min-width:0}\n#xt button.on,#xt button.go{background:#8c1d2f;color:#fff}\n#xt .card{background:var(--card,#fff);border:2px solid var(--gold,#d9a93c);border-radius:16px;padding:10px;margin:10px 0}\n#xt form{display:grid;grid-template-columns:1fr 1fr;gap:6px}#xt form .go,#xt .w{grid-column:1/-1}\n#xt label{font-size:.8rem}#xt label input,#xt label select{width:100%;box-sizing:border-box}\n#xt .sum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center;font-size:.75rem}#xt .sum .card{margin:0;padding:4px}#xt .sum b{display:block;font-size:1.05rem;direction:ltr}\n#xt .r{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #8883}#xt .ok{color:#177a45}#xt .no{color:#c0262d}#xt button.x{border:0;color:#c0262d;background:none}\n@media print{#xt{display:none}}';document.head.append(st);
+const PAGES=[['🧶','قالین حساب','کھڈی، سائز اور ریٹ لکھیں۔ لاگت، خام مال، تاریخیں اور نفع ہر قالین کے اندر ہیں۔'],['🏠','ماہانہ خرچے','کھانا، بجلی، مکان کا کرایہ اور دیگر خرچے مہینے کے ساتھ لکھیں۔'],['📦','خام مال','خریداری یہاں لکھیں۔ کھڈی کو دیا گیا مال خود گھٹ کر باقی مال نظر آتا ہے۔'],['💵','کاریگر پیشگی','کس کاریگر کو کتنی پیشگی دی، کتنی کٹی اور کتنی باقی ہے۔'],['📈','نفع نقصان','بکے ہوئے قالینوں کا نفع، ماہانہ خرچہ نکال کر۔']];
+let box,D,tab=0,del=null;
+const $=id=>box.querySelector('#x-'+id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const n=v=>+v||0, f=v=>(Math.round(v*100)/100).toLocaleString('en-US');
+const today=()=>new Date().toLocaleDateString('en-CA');
+function calc(l){
+ const m=String(l.size).match(/([\d.]+)\s*[x×*X]\s*([\d.]+)/),area=m?m[1]*m[2]:0,war=n(l.per)*n(l.papers);
+ const weave=l.type==='war'?n(l.rate)*war:n(l.rate)*area;
+ const mat=(l.mats||[]).reduce((s,x)=>s+x.q*x.r,0);
+ const total=weave+mat+n(l.naqsha)+n(l.fare);
+ return{area,weave,mat,total,perSq:area?weave/area:0,perWar:war?weave/war:0,profit:n(l.sale)?n(l.sale)-total:null};
+}
+const inp=(name,label,type='number',val='',req='')=>`<label>${label}<input name="${name}" type="${type}" ${type==='number'?'step="any" min="0"':''} value="${esc(val)}" ${req}></label>`;
+const row=(a,b,c='')=>`<div class="r"><span>${a}</span><span class="${c}" dir="auto">${b}</span></div>`;
+const delBtn=(k,i,j='')=>`<button class="x" data-del="${k},${i},${j}">${del===`${k},${i},${j}`?'پکا ہٹائیں؟':'✕'}</button>`;
+const profitTxt=p=>p===null?'ابھی بکا نہیں':(p<0?'نقصان ':'نفع ')+f(Math.abs(p));
+const cls=p=>p===null?'':p<0?'no':'ok';
+const names=()=>[...new Set(['ریشم','تانی','اون','بوٹا',...D.stock.map(x=>x.name),...D.looms.flatMap(l=>(l.mats||[]).map(x=>x.name))])];
+function loomCard(l,i){
+ const c=calc(l);
+ return `<details class="card" data-i="${i}" ${l.open?'open':''}><summary>کھڈی ${esc(l.no)} — <bdi>${esc(l.size)}</bdi> — <span class="${cls(c.profit)}">${profitTxt(c.profit)}</span></summary>
+ ${row('مربع فٹ',f(c.area))}${row('بنائی خرچ',f(c.weave))}${row('فی وار ریٹ',f(c.perWar))}${row('فی مربع فٹ ریٹ',f(c.perSq))}${row('خام مال',f(c.mat))}${row('<b>کل لاگت</b>','<b>'+f(c.total)+'</b>')}
+ ${row('کاغذ: مکمل / باقی',f(n(l.done))+' / '+f(Math.max(0,n(l.papers)-n(l.done))))}<progress style="width:100%" max="${n(l.papers)||1}" value="${n(l.done)}"></progress>
+ <form data-f="upd">${inp('done','مکمل کاغذ','number',l.done)}${inp('sale','فروخت قیمت','number',l.sale)}${inp('naqsha','نقشہ خرچ','number',l.naqsha)}${inp('fare','کرایہ بار برداری','number',l.fare)}${inp('start','لگنے کی تاریخ','date',l.start)}${inp('end','اترنے کی تاریخ','date',l.end)}${inp('sold','بکنے کی تاریخ','date',l.sold)}<button class="go">محفوظ کریں</button></form>
+ <b>خام مال</b>${(l.mats||[]).map((x,j)=>row(esc(x.name)+` <bdi>${f(x.q)} × ${f(x.r)}</bdi>`,f(x.q*x.r)+delBtn('mats',i,j))).join('')}
+ <form data-f="mat"><label>چیز (نئی بھی لکھ سکتے ہیں)<input name="name" list="x-items" required></label>${inp('q','مقدار','number','','required')}${inp('r','ریٹ','number','','required')}<button class="go">+ مال شامل کریں</button></form>
+ ${delBtn('looms',i)} قالین ہٹائیں</details>`;
+}
+const views=[
+()=>`<form class="card" data-f="loom"><label class="w">موجودہ کھڈی سے لیں<select data-pick><option value="">— نئی لکھیں —</option>${jobs.filter(j=>!j.end).map((j,i)=>`<option value="${i}">${esc(j.no)} — ${esc(j.size)}</option>`).join('')}</select></label>${inp('no','کھڈی نمبر','text','','required')}<label>سائز<input name="size" placeholder="9x12" dir="ltr" required pattern="\\s*[0-9.]+\\s*[x×*X]\\s*[0-9.]+\\s*"></label><label>ریٹ کی قسم<select name="type"><option value="war">وار کا ریٹ</option><option value="sq">مربع فٹ کا ریٹ</option></select></label>${inp('rate','ریٹ','number','','required')}${inp('per','ایک کاغذ میں وار','number','','required')}${inp('papers','کل کاغذ','number','','required')}<button class="go">+ نیا قالین</button></form>`+D.looms.map(loomCard).join(''),
+()=>`<form class="card" data-f="exp"><label class="w">خرچہ<input name="name" list="x-exps" required></label>${inp('amt','رقم','number','','required')}${inp('month','مہینہ','month',today().slice(0,7),'required')}<button class="go">+ خرچہ</button></form><div class="card">${D.exp.map((x,i)=>row(esc(x.name)+` <bdi>${esc(x.month)}</bdi>`,f(x.amt)+delBtn('exp',i))).join('')||'ابھی کوئی خرچہ نہیں'}</div>`,
+()=>`<form class="card" data-f="stock"><label class="w">خریدا ہوا مال<input name="name" list="x-items" required></label>${inp('q','مقدار','number','','required')}${inp('date','تاریخ','date',today())}<button class="go">+ خریداری</button></form><div class="card"><b>باقی مال</b>${names().map(k=>{const b=D.stock.filter(x=>x.name===k).reduce((s,x)=>s+n(x.q),0),u=D.looms.flatMap(l=>l.mats||[]).filter(x=>x.name===k).reduce((s,x)=>s+x.q,0);return b||u?row(esc(k)+` (خریدا ${f(b)}، دیا ${f(u)})`,f(b-u),b<u?'no':''):''}).join('')}</div><div class="card">${D.stock.map((x,i)=>row(esc(x.name)+` <bdi>${esc(x.date)}</bdi>`,f(n(x.q))+delBtn('stock',i))).join('')}</div>`,
+()=>{const w={};D.adv.forEach(a=>w[a.name]=(w[a.name]||0)+(a.kind==='give'?1:-1)*a.amt);return `<form class="card" data-f="adv"><label>کاریگر<input name="name" required></label>${inp('amt','رقم','number','','required')}<label>قسم<select name="kind"><option value="give">پیشگی دی</option><option value="cut">مزدوری سے کٹی</option></select></label>${inp('date','تاریخ','date',today())}<button class="go">محفوظ کریں</button></form><div class="card"><b>باقی پیشگی</b>${Object.entries(w).map(([k,v])=>row(esc(k),f(v))).join('')}</div><div class="card">${D.adv.map((a,i)=>row(esc(a.name)+(a.kind==='give'?' — دی ':' — کٹی ')+`<bdi>${esc(a.date)}</bdi>`,f(a.amt)+delBtn('adv',i))).join('')}</div>`},
+()=>{const months=[...new Set([...D.exp.map(x=>x.month),...D.looms.filter(l=>l.sold).map(l=>l.sold.slice(0,7))])].sort().reverse();
+ return `<div class="card"><b>مہینہ وار</b>${months.map(m=>{const sold=D.looms.filter(l=>String(l.sold).startsWith(m)),p=sold.reduce((s,l)=>s+(calc(l).profit||0),0),x=D.exp.filter(e=>e.month===m).reduce((s,e)=>s+e.amt,0);return `<p><b><bdi>${m}</bdi></b></p>`+row('قالینوں کا نفع',f(p),cls(p))+row('ماہانہ خرچہ',f(x))+row(p-x<0?'اصل نقصان':'اصل نفع',f(Math.abs(p-x)),cls(p-x))}).join('')||'ابھی کوئی حساب نہیں'}</div><div class="card"><b>ہر قالین</b>${D.looms.map(l=>{const c=calc(l);return `<p><b>کھڈی ${esc(l.no)} — <bdi>${esc(l.size)}</bdi></b></p>`+row('کل لاگت',f(c.total))+row('فروخت',f(n(l.sale)))+row('نتیجہ',profitTxt(c.profit),cls(c.profit))}).join('')||'ابھی کوئی قالین نہیں'}</div>`}
+];
+function render(){
+ const m=today().slice(0,7);
+ const spent=D.exp.filter(x=>x.month===m).reduce((s,x)=>s+x.amt,0);
+ const net=D.looms.filter(l=>String(l.sold).startsWith(m)).reduce((s,l)=>s+(calc(l).profit||0),0)-spent;
+ $('top').innerHTML=(Date.now()-(D.seen||0)>6048e5?'<div class="card no">بیک اپ کی یاد دہانی: ہفتہ ہو گیا ہے۔ <button data-seen="1">بیک اپ بنا لیا</button></div>':'')+`<div class="sum"><div class="card">ماہانہ خرچہ<b>${f(spent)}</b></div><div class="card">ماہ کا ${net<0?'نقصان':'نفع'}<b class="${net<0?'no':'ok'}">${f(Math.abs(net))}</b></div><div class="card">چلتی کھڈیاں<b>${D.looms.filter(l=>!l.end).length}</b></div></div>`;
+ $('title').textContent=PAGES[tab][1];$('about').textContent=PAGES[tab][2];$('top').hidden=!(tab===0||tab===4);
+ $('view').innerHTML=views[tab]()+`<datalist id="x-items">${names().map(x=>`<option value="${esc(x)}">`).join('')}</datalist><datalist id="x-exps"><option value="کھانا"><option value="بجلی"><option value="مکان کا کرایہ"></datalist>`;
+}
+
+function draw(){if(!me){box.remove();return}render()}
+PAGES.forEach(([icon,label],i)=>{const b=el('button','');b.type='button';b.textContent=icon+' '+label;b.onclick=()=>{drawer(false);tab=i;del=null;open_()};document.querySelector('nav').insertBefore(b,document.getElementById('tabLog'))});
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id)document.getElementById('xt')?.remove()});
+function open_(){if(!me)return;document.getElementById('xt')?.remove();D=xt;for(const k of ['looms','stock','exp','adv'])D[k]=D[k]||[];D.seen=D.seen||Date.now();
+ box=document.createElement('div');box.id='xt';box.innerHTML='<div class="head"><button type="button" data-menu="1" aria-label="مینو">☰</button><b id="x-title"></b></div><div class="about" id="x-about"></div><div id="x-top"></div><div id="x-view"></div>';document.body.append(box);
+ box.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();if(!can('write'))return;
+  const k=e.target.dataset.f,d=Object.fromEntries(new FormData(e.target)),l=D.looms[e.target.closest('[data-i]')?.dataset.i];
+  if(d.name!==undefined)d.name=d.name.trim();
+  if(k==='loom')D.looms.push({...d,mats:[],start:today(),open:true});else if(k==='upd')Object.assign(l,d);else if(k==='mat')l.mats.push({name:d.name,q:n(d.q),r:n(d.r)});else{if(d.amt!==undefined)d.amt=n(d.amt);D[k].push(d)}
+  save();draw()});
+ box.addEventListener('change',e=>{if(e.target.dataset.pick===undefined)return;const j=jobs.filter(j=>!j.end)[e.target.value];if(!j)return;const f=e.target.form;f.elements.no.value=j.no;f.elements.size.value=j.size});
+ box.addEventListener('click',e=>{const t=e.target.dataset;
+  if(t.menu){drawer(true);return}
+  if(t.seen){D.seen=Date.now();save();draw()}
+  else if(t.del){if(!can('owner'))return;if(del!==t.del){del=t.del;draw();return}const[k,i,j]=t.del.split(',');k==='mats'?D.looms[i].mats.splice(j,1):D[k].splice(i,1);del=null;save();draw()}
+  else if(e.target.tagName==='SUMMARY'){const l=D.looms[e.target.parentNode.dataset.i];l.open=!e.target.parentNode.open}});
+ draw()};
+})();
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>
