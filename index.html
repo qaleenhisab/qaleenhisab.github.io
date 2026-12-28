@@ -810,6 +810,58 @@ function open_(){if(!me)return;sync();moveStock();document.getElementById('xt')?
   else if(e.target.tagName==='SUMMARY'){const l=D.looms[e.target.parentNode.dataset.i]||D.homes[e.target.parentNode.dataset.h]||D.orders[e.target.parentNode.dataset.o];l.open=!e.target.parentNode.open}});
  draw()};
 })();
+
+;(()=>{
+const CFG={apiKey:"AIzaSyDDuXLSRDq_v-DznuKIivrrSC5aWTO5QzE",authDomain:"qaleenhisab.firebaseapp.com",projectId:"qaleenhisab",appId:"1:1005745473790:web:6499fed3335f55cf87fdaf"};
+const DOM='@qaleenhisab.firebaseapp.com',OWNER='abdulwahab'+DOM,V='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+const SEC=['d','jobs','rates','log','phones','xt'];
+let fb,auth,db,role=null,busy=false,again=false,started=false,unsub=null,status='جڑا ہوا نہیں';
+const J=JSON.stringify,obj=v=>v&&typeof v==='object'&&!Array.isArray(v),key=x=>obj(x)?(x.uid??x.id??x.job):undefined;
+function merge(b,l,r){
+ if(J(l)===J(b))return r===undefined?l:r;
+ if(r===undefined||J(r)===J(b))return l;
+ if(Array.isArray(l)&&Array.isArray(r)){const B=Array.isArray(b)?b:[];
+  if([...B,...l,...r].every(x=>key(x)!==undefined)){const m=a=>new Map(a.map(x=>[key(x),x])),bm=m(B),lm=m(l),rm=m(r),out=[];
+   for(const k of new Set([...rm.keys(),...lm.keys()])){if(bm.has(k)&&(!lm.has(k)||!rm.has(k)))continue;out.push(lm.has(k)&&rm.has(k)?merge(bm.get(k),lm.get(k),rm.get(k)):lm.get(k)??rm.get(k))}return out}
+  const count=a=>a.reduce((m,x)=>m.set(J(x),(m.get(J(x))||0)+1),new Map()),bc=count(B),lc=count(l),rc=count(r),out=[];
+  for(const k of new Set([...rc.keys(),...lc.keys()])){const x=bc.get(k)||0,y=lc.get(k)||0,z=rc.get(k)||0;for(let i=0;i<Math.max(0,x?z+y-x:Math.max(y,z));i++)out.push(JSON.parse(k))}return out}
+ if(obj(l)&&obj(r)){const o={};for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const bv=obj(b)?b[k]:undefined;if(bv!==undefined&&(l[k]===undefined||r[k]===undefined))continue;const v=l[k]===undefined?r[k]:merge(bv,l[k],r[k]);if(v!==undefined)o[k]=v}return o}
+ return l}
+const state=()=>{let n=Date.now();for(const k of ['looms','homes','orders'])for(const x of xt[k]||[])x.uid=x.uid||n++;return JSON.parse(J({d,jobs,rates,log,phones,xt}))};
+const readBase=async()=>{try{return JSON.parse(dec.decode(await unseal(MK,JSON.parse(localStorage.getItem('qaleenBase')))))}catch(e){return{}}};
+const writeBase=async b=>localStorage.setItem('qaleenBase',J(await seal(MK,enc.encode(J(b)))));
+async function apply(s){d=s.d||{};jobs=s.jobs||[];log=s.log||[];phones=s.phones||{};for(const k in rates)delete rates[k];Object.assign(rates,s.rates||{});for(const k in xt)delete xt[k];Object.assign(xt,s.xt||{});if(cur!==null&&!d[cur])cur=null;await save();show()}
+async function sync(){if(!me||!role)return;if(busy){again=true;return}busy=true;
+ try{const L=state(),B=await readBase(),refs=SEC.map(s=>fb.doc(db,'shop',s)),view=role!=='full';
+  const run=async get=>{const snaps=await Promise.all(refs.map(get)),R={};snaps.forEach((x,i)=>{if(x.exists())R[SEC[i]]=JSON.parse(x.data().j)});return R};
+  let M,R;
+  if(view){R=await run(fb.getDocFromServer);M={...L,...R}}
+  else await fb.runTransaction(db,async t=>{R=await run(r=>t.get(r));M={};SEC.forEach((s,i)=>{M[s]=merge(B[s],L[s],R[s]);if(J(M[s])!==J(R[s]))t.set(refs[i],{j:J(M[s]),by:auth.currentUser.email,at:fb.serverTimestamp()})})});
+  if(me){const now=state(),next=view?M:merge(L,now,M);await writeBase(M);if(J(next)!==J(now))await apply(next)}
+  status='✅ آن لائن حساب تازہ ہے'+(view?' (صرف دیکھنا)':'')
+ }catch(e){status=navigator.onLine?'⚠️ آن لائن نہیں ہو سکا ('+(e.code||'خرابی')+')':'📴 انٹرنیٹ نہیں، حساب فون میں محفوظ ہے'}
+ busy=false;draw();if(again){again=false;sync()}}
+async function start(){if(started)return;started=true;
+ try{const[a,u,f]=await Promise.all([import(V+'app.js'),import(V+'auth.js'),import(V+'firestore.js')]);
+  const app=a.initializeApp(CFG);auth=u.getAuth(app);db=f.getFirestore(app);fb={...u,...f};
+  u.onAuthStateChanged(auth,async user=>{role=null;unsub?.();unsub=null;
+   if(user){try{role=user.email===OWNER?'full':(await f.getDoc(f.doc(db,'members',user.email))).data()?.role||null;status=role?'جڑ گیا':'اس نام کو اجازت نہیں دی گئی'}catch(e){status='اجازت معلوم نہیں ہو سکی'}
+    if(role){unsub=f.onSnapshot(f.collection(db,'shop'),s=>{if(!s.metadata.hasPendingWrites)sync()},()=>{});sync()}}
+   else status='جڑا ہوا نہیں';draw()});
+ }catch(e){started=false;status='📴 انٹرنیٹ کے ساتھ دوبارہ کھولیں';draw()}}
+const card=document.createElement('div');card.className='xt-day';document.getElementById('dash').parentElement.append(card);
+function draw(){const user=auth?.currentUser;
+ const html='<b>☁️ آن لائن حساب</b><div>'+status+'</div>'+(user?'<div><bdi>'+user.email.split('@')[0]+'</bdi></div><button type="button" data-c="now">ابھی تازہ کریں</button><button type="button" data-c="out">آن لائن سے نکلیں</button>'+(user.email===OWNER?'<button type="button" data-c="add">ممبر کی اجازت</button>':''):'<input id="cu" placeholder="یوزر نیم" autocapitalize="none" dir="ltr"><input id="cp" type="password" placeholder="پاس ورڈ" dir="ltr"><button type="button" data-c="in">جوڑیں</button>');
+ if(card.dataset.h!==html){card.dataset.h=html;card.innerHTML=html}}
+card.onclick=async e=>{const c=e.target.dataset.c;if(!c)return;
+ try{if(c==='in'){if(!auth){await start();if(!auth)return}await fb.signInWithEmailAndPassword(auth,card.querySelector('#cu').value.trim().toLowerCase()+DOM,card.querySelector('#cp').value)}
+  else if(c==='out'){await fb.signOut(auth)}
+  else if(c==='now'){await sync()}
+  else{const n=(prompt('ممبر کا یوزر نیم (انگریزی میں)')||'').trim().toLowerCase();if(!n)return;const full=confirm('مکمل رسائی دینی ہے؟\nOK = مکمل، Cancel = صرف دیکھنا');await fb.setDoc(fb.doc(db,'members',n+DOM),{role:full?'full':'view'});alert(n+' کو اجازت مل گئی۔ اس کا اکاؤنٹ Firebase میں Add user سے بنائیں۔')}
+ }catch(x){status='❌ نام یا پاس ورڈ غلط، یا انٹرنیٹ نہیں';draw()}};
+let last='';
+setInterval(()=>{card.hidden=!me||!!document.getElementById('dash').closest('[hidden]');if(!me)return;start();draw();if(role==='full'){const s=J(state());if(s!==last){last=s;sync()}}},3000);
+})();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
