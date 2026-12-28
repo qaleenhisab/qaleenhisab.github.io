@@ -854,7 +854,11 @@ function draw(){const user=auth?.currentUser;
  const html='<b>☁️ آن لائن حساب</b><div>'+status+'</div>'+(user?'<div><bdi>'+user.email.split('@')[0]+'</bdi></div><button type="button" data-c="now">ابھی تازہ کریں</button><button type="button" data-c="out">آن لائن سے نکلیں</button>'+(user.email===OWNER?'<button type="button" data-c="add">ممبر کی اجازت</button>':''):'<input id="cu" placeholder="یوزر نیم" autocapitalize="none" dir="ltr"><input id="cp" type="password" placeholder="پاس ورڈ" dir="ltr"><button type="button" data-c="in">جوڑیں</button>');
  if(card.dataset.h!==html){const u_=card.querySelector('#cu')?.value,p_=card.querySelector('#cp')?.value;card.dataset.h=html;card.innerHTML=html;if(u_&&card.querySelector('#cu'))card.querySelector('#cu').value=u_;if(p_&&card.querySelector('#cp'))card.querySelector('#cp').value=p_}}
 card.onclick=async e=>{const c=e.target.dataset.c;if(!c)return;
- try{if(c==='in'){if(!auth){start();status='جڑنے کی تیاری… چند سیکنڈ بعد دوبارہ دبائیں';draw();return}await fb.signInWithEmailAndPassword(auth,card.querySelector('#cu').value.trim().toLowerCase()+DOM,card.querySelector('#cp').value)}
+ try{if(c==='in'){if(!auth){start();status='جڑنے کی تیاری… چند سیکنڈ بعد دوبارہ دبائیں';draw();return}const n=card.querySelector('#cu').value.trim().toLowerCase(),p=card.querySelector('#cp').value;const cred=await fb.signInWithEmailAndPassword(auth,n+DOM,p);
+   try{const email=cred.user.email,r=email===OWNER?'owner':((await fb.getDoc(fb.doc(db,'members',email))).data()?.role);
+    if(r&&RAW){const w_=await wrap(p,RAW),v=vault(),u=v.users.find(x=>x.name.toLowerCase()===n);
+     if(u)Object.assign(u,w_,{fails:0,until:0});else v.users.push({id:'u'+Date.now(),name:n,role:r==='owner'?'owner':r==='full'?'staff':'viewer',...w_,fails:0,until:0});
+     putVault(v);await save();alert('اب ایپ بھی '+n+' اور اسی پاس ورڈ سے کھلے گی')}}catch(e_){alert('آن لائن جڑ گیا، مگر اس فون کا لاگ اِن نہیں بن سکا')}}
   else if(c==='out'){await fb.signOut(auth)}
   else if(c==='now'){await sync()}
   else{const n=(prompt('ممبر کا یوزر نیم (انگریزی میں)')||'').trim().toLowerCase();if(!n)return;const full=confirm('مکمل رسائی دینی ہے؟\nOK = مکمل، Cancel = صرف دیکھنا');await fb.setDoc(fb.doc(db,'members',n+DOM),{role:full?'full':'view'});alert(n+' کو اجازت مل گئی۔ اس کا اکاؤنٹ Firebase میں Add user سے بنائیں۔')}
