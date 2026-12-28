@@ -416,7 +416,13 @@ $('back').onclick=()=>{cur=null;show()};
 /* ===== سیکورٹی: ہر یوزر کا الگ پاس ورڈ، ریکارڈ AES-GCM سے خفیہ ===== */
 const ITER=310000,MAXU=6,ROLES={owner:'مالک',staff:'منشی (اندراج)',viewer:'صرف دیکھنے والا'};
 const LEGACY=['qaleen','qaleen2','qaleenJobs','qaleenRates','qaleenPin','qaleenWord','qaleenUsers','qaleenWait','qaleenPass'];
-let xt={},MK=null,me=null,phones={},log=[],saveQ=Promise.resolve(),busy=false,timer,away=0;
+/*FX*/let FAC=1,HOME=null;
+const fxSet=s=>{d=s.d||{};jobs=s.jobs||[];phones=s.phones||{};xt=s.xt||{};const r={...(s.rates||{})};for(const k in rates)delete rates[k];Object.assign(rates,r)};
+const fxNow=()=>({d,jobs,rates:{...rates},phones,xt});
+const canon=()=>{if(FAC===1)return{d,jobs,rates,log,phones,xt};return{d:HOME.d,jobs:HOME.jobs,rates:HOME.rates,log,phones:HOME.phones,xt:{...HOME.xt,f2:fxNow()}}};
+function fxSwitch(n){if(n===FAC)return;if(n===2){const two=xt.f2||{},one=fxNow();delete one.xt.f2;HOME=one;fxSet(two)}else{const two=fxNow(),one=HOME;one.xt.f2=two;HOME=null;fxSet(one)}FAC=n}
+const fxReset=()=>{FAC=1;HOME=null};
+/*END*/let xt={},MK=null,me=null,phones={},log=[],saveQ=Promise.resolve(),busy=false,timer,away=0;
 const enc=new TextEncoder(),dec=new TextDecoder();
 const b64=u=>{u=new Uint8Array(u);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
 const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -430,11 +436,11 @@ const dataKey=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt',
 let RAW=null;
 const vault=()=>read('qsec');
 const putVault=v=>localStorage.setItem('qsec',JSON.stringify(v));
-function save(){if(!MK)return Promise.resolve(false);const key=MK,text=JSON.stringify({d,jobs,rates,log,phones,xt});
+function save(){if(!MK)return Promise.resolve(false);const key=MK,text=JSON.stringify(canon());
 return saveQ=saveQ.then(async()=>{try{localStorage.setItem('qdata',JSON.stringify(await seal(key,enc.encode(text))));return true}catch(e){toast('⚠ ریکارڈ محفوظ نہیں ہو سکا');return false}})}
 const nowPK=()=>new Date().toLocaleString('en-GB',{timeZone:'Asia/Karachi',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
 const device=()=>{const u=navigator.userAgent;return(/Edg/.test(u)?'Edge':/Firefox/.test(u)?'Firefox':/Chrome/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'براؤزر')+' — '+(/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iPhone':/Windows/.test(u)?'Windows':'کمپیوٹر')};
-function note(what){log.unshift({t:nowPK(),by:me?me.name:'—',what,dev:device()});log.length=Math.min(log.length,500)}
+function note(what){log.unshift({t:nowPK(),by:me?me.name:'—',what:'فیکٹری '+FAC+': '+what,dev:device()});log.length=Math.min(log.length,500)}
 function renderLog(){$('logList').textContent='';if(!me)return;const q=$('logFind').value.trim().toLowerCase();
 log.filter(l=>me.role==='owner'||l.by===me.name).filter(l=>!q||[l.t,l.by,l.what,l.dev].join(' ').toLowerCase().includes(q)).forEach(l=>{
 const m=l.what.match(/^(.*?)(?:: | — )(.*)$/),action=m?m[1]:l.what,rest=m?m[2].split(' — '):[],c=el('div','','row log');
@@ -453,7 +459,7 @@ say('lockTitle',setup?'نیا اکاؤنٹ':'لاگ اِن');
 say('msg',msg||(setup?'مالک کا اکاؤنٹ بنائیں':'اپنے اکاؤنٹ سے داخل ہوں'))}
 
 function lock(msg){
-MK=RAW=me=null;phones={};d={};jobs=[];log=[];xt={};document.getElementById('xt')?.remove();Object.keys(rates).forEach(k=>delete rates[k]);cur=null;hist=false;loomTab=false;page='';sureR=false;
+MK=RAW=me=null;phones={};d={};jobs=[];log=[];xt={};fxReset();document.getElementById('xt')?.remove();Object.keys(rates).forEach(k=>delete rates[k]);cur=null;hist=false;loomTab=false;page='';sureR=false;
 clearTimeout(timer);$('toast').hidden=true;$('toast').querySelector('button').onclick=null;
 document.querySelector('main').hidden=true;$('lock').hidden=false;
 document.querySelectorAll('main form').forEach(f=>f.reset());['from','to','afrom','ato','rfrom','rto','rmonth','find','restore','bpass'].forEach(i=>$(i).value='');
@@ -552,7 +558,7 @@ $('setword').onsubmit=e=>{e.preventDefault();guard(async()=>{if(!can('owner'))re
 const w=$('newword').value.trim();if(w.length<10)return say('recMsg','کم از کم 10 حروف لکھیں');
 const x=await wrap(w,RAW),v=vault();v.rec=x;putVault(v);note('خفیہ جملہ بدلا');save();$('setword').reset();say('recMsg','محفوظ ہو گیا')})};
 
-async function backupText(){const photos={};for(const x of xt.cpay||[])if(x.photo&&window.getPic_){const url=await window.getPic_(x.photo);if(url)photos[x.photo]=url}for(const o of xt.orders||[])for(const id of [o.naqsha,o.proof,...(o.pays||[]).map(p=>p.photo)])if(id&&window.getPic_){const url=await window.getPic_(id);if(url)photos[id]=url}const u=vault().users.find(x=>x.id===me.id),box=await seal(MK,enc.encode(JSON.stringify({d,jobs,rates,log,phones,xt,photos})));
+async function backupText(){const photos={};const all_=[canon().xt,canon().xt.f2?.xt||{}];for(const x of all_.flatMap(t=>t.cpay||[]))if(x.photo&&window.getPic_){const url=await window.getPic_(x.photo);if(url)photos[x.photo]=url}for(const o of all_.flatMap(t=>t.orders||[]))for(const id of [o.naqsha,o.proof,...(o.pays||[]).map(p=>p.photo)])if(id&&window.getPic_){const url=await window.getPic_(id);if(url)photos[id]=url}const u=vault().users.find(x=>x.id===me.id),box=await seal(MK,enc.encode(JSON.stringify({...canon(),photos})));
 return JSON.stringify({app:'qaleen',v:2,key:{salt:u.salt,iv:u.iv,ct:u.ct},box})}
 const stamp=()=>new Date().toISOString().slice(0,10);
 function backedUp(msg){localStorage.setItem('qaleenBackupAt',Date.now());$('remind').hidden=true;say('bMsg',msg)}
@@ -572,7 +578,7 @@ if(!sureR){sureR=true;return say('bMsg','موجودہ حساب بدل جائے �
 try{let b=JSON.parse(await file.text());
 if(b.v===2){const raw=await unwrap($('bpass').value,b.key);b=JSON.parse(dec.decode(await unseal(await dataKey(raw),b.box)))}
 if(!b.d||!Array.isArray(b.jobs)||!Object.values(b.d).every(l=>Array.isArray(l)&&l.every(x=>typeof x.date==='string'&&typeof x.text==='string'&&Number.isFinite(x.w)&&Number.isFinite(x.p))))throw 0;
-if(!me)return;d=b.d;jobs=b.jobs;phones=b.phones||{};xt=b.xt||{};for(const[id,url]of Object.entries(b.photos||{}))await window.putPic_(url,id);Object.assign(rates,b.rates||{});if(b.log)log=b.log;note('بیک اپ سے حساب واپس لایا گیا');save();sizes();cur=null;show();$('bpass').value='';say('bMsg','حساب واپس آ گیا')}
+if(!me)return;fxReset();d=b.d;jobs=b.jobs;phones=b.phones||{};xt=b.xt||{};for(const[id,url]of Object.entries(b.photos||{}))await window.putPic_(url,id);Object.assign(rates,b.rates||{});if(b.log)log=b.log;note('بیک اپ سے حساب واپس لایا گیا');save();sizes();cur=null;show();$('bpass').value='';say('bMsg','حساب واپس آ گیا')}
 catch(e){say('bMsg','فائل یا بیک اپ والا پاس ورڈ درست نہیں')}});
 /* ===== رپورٹ: سرنامہ، خلاصہ، جدولیں، صفحہ نمبر ===== */
 const FONT="'Noto Nastaliq Urdu',serif";
@@ -766,7 +772,7 @@ day.onclick=async e=>{const w=e.target.dataset.w;if(!w||!can('owner'))return;
  try{const file=new File([await backupText()],'qaleen-backup-'+today()+'.txt',{type:'text/plain'});await navigator.share({files:[file]});backedUp('بیک اپ شیئر کیا گیا')}catch(x){toast('بیک اپ شیئر نہیں ہوا، میرا اکاؤنٹ سے بنائیں')}};
 async function wipe(){if(!can('owner'))return;const p=prompt('تمام کھاتے، کھڈیاں اور حساب مٹ جائیں گے۔ پہلے بیک اپ بنا لیں۔ اپنا پاس ورڈ لکھیں:');if(!p)return;
  try{await unwrap(p,vault().users.find(u=>u.id===me.id))}catch(e){alert('پاس ورڈ غلط ہے');return}if(!confirm('کیا واقعی سب کچھ صاف کر دیں؟'))return;
- await idb('readwrite',s=>s.clear()).catch(()=>{});d={};jobs=[];Object.keys(rates).forEach(k=>delete rates[k]);xt={wa:xt.wa};cur=null;await save();document.getElementById('xt')?.remove();page='';show();toast('حساب صاف ہو گیا')}
+ await idb('readwrite',s=>s.clear()).catch(()=>{});fxSwitch(1);d={};jobs=[];Object.keys(rates).forEach(k=>delete rates[k]);xt={wa:xt.wa};cur=null;await save();document.getElementById('xt')?.remove();page='';show();toast('حساب صاف ہو گیا')}
 const list=document.createElement('div');document.getElementById('loomPage').append(list);let seen='';
 setInterval(()=>{if(!me){list.innerHTML=seen='';return}const part=(title,done)=>'<div class="xt-day"><b>'+title+'</b>'+(jobs.filter(j=>!!j.end===done).map(j=>'<div>کھڈی '+esc(j.no)+' — <bdi>'+esc(j.size)+'</bdi> <button type="button" data-rm="'+j.id+'">ہٹائیں</button></div>').join('')||'<div>کوئی نہیں</div>')+'</div>';
  const html=part('چلتی کھڈیاں',false)+part('مکمل کھڈیاں',true);if(html!==seen)list.innerHTML=seen=html},1000);
@@ -784,6 +790,16 @@ const acc=document.createElement('div');document.getElementById('acc').append(ac
 acc.onclick=e=>{const k=e.target.dataset.t;if(k&&me&&cur!==null&&d[cur])give('مزدور کا حساب',[statement(cur).table],k)};
 setInterval(()=>{if(!me||cur===null||!d[cur]){if(shown)acc.innerHTML=shown='';return}const s=statement(cur);
  const out='<div class="xt-day"><b>'+(s.bal<0?'اس کے پاس اضافی رقم: '+f(-s.bal):'ہم نے دینا ہے: '+f(s.bal))+'</b></div>'+html([s.table])+'<button type="button" class="xt-go" data-t="pdf">📄 PDF</button><button type="button" class="xt-go" data-t="csv">⬇ Excel</button>';if(out!==shown)acc.innerHTML=shown=out},800);
+const fbar=document.createElement('div');fbar.className='xt-day';fbar.hidden=true;document.getElementById('dash').before(fbar);let fbox=false,fseen='';
+function factorySum(F){const keep=D;D=F.xt||{};for(const k_ of ['looms','exp','homes','adv','cpay','orders'])D[k_]=D[k_]||[];const m=today().slice(0,7),spent=D.exp.filter(x=>x.month===m).reduce((s,x)=>s+n(x.amt),0),bal=Object.values(F.d||{}).map(l=>l.reduce((s,x)=>s+x.w-x.p,0));
+ const out=[Object.keys(F.d||{}).length,bal.filter(v=>v>0).reduce((s,v)=>s+v,0),-bal.filter(v=>v<0).reduce((s,v)=>s+v,0),(F.jobs||[]).filter(j=>!j.end).length,D.homes.filter(h=>!h.end).length,spent,homeP(m)+D.looms.filter(l=>String(l.sold).startsWith(m)).reduce((s,l)=>s+(calc(l).profit||0),0)-spent,D.cpay.reduce((s,x)=>s+n(x.amt),0)];D=keep;return out}
+const sumTable=()=>{const c=JSON.parse(JSON.stringify(canon())),x=factorySum(c),y=factorySum(c.xt.f2||{});return{title:'دونوں فیکٹریوں کا خلاصہ',head:['تفصیل','فیکٹری 1','فیکٹری 2','کل'],rows:['مزدور','ہم نے دینا','اضافی دیے','چلتی کھڈیاں','گھر والی کھڈیاں','ماہانہ خرچہ','ماہ کا نفع/نقصان','کمپنی سے ملے'].map((t,i)=>[t,f(x[i]),f(y[i]),f(x[i]+y[i])])}};
+function goFactory(n_){document.getElementById('xt')?.remove();fxSwitch(n_);cur=null;page='';fbox=false;drawer(false);show();paintF();toast('اب فیکٹری '+n_+' کا حساب کھلا ہے')}
+function paintF(){fbar.hidden=!me||!!document.getElementById('dash').closest('[hidden]');if(!me){fbox=false;fbar.innerHTML=fseen='';return}
+ const h='<b>🏭 ابھی: فیکٹری '+FAC+'</b><div><button type="button" data-f="1">'+(FAC===1?'✔ ':'')+'فیکٹری 1</button><button type="button" data-f="2">'+(FAC===2?'✔ ':'')+'فیکٹری 2</button><button type="button" data-f="s">📊 مشترکہ خلاصہ</button></div>'+(fbox?html([sumTable()])+'<button type="button" data-f="pdf">📄 PDF</button><button type="button" data-f="csv">⬇ Excel</button>':'');if(h!==fseen)fbar.innerHTML=fseen=h}
+fbar.onclick=e=>{const v=e.target.dataset.f;if(!v)return;if(v==='1'||v==='2')return goFactory(+v);if(v==='s'){fbox=!fbox;paintF();return}if(can('owner'))give('مشترکہ خلاصہ',[sumTable()],v)};
+for(const n_ of [1,2]){const b=el('button','');b.type='button';b.textContent='🏭 فیکٹری '+n_;b.onclick=()=>goFactory(n_);const nav_=document.querySelector('nav');nav_.insertBefore(b,document.getElementById('tabHome'))}
+setInterval(paintF,1000);
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id)document.getElementById('xt')?.remove()});
 function open_(){if(!me)return;sync();moveStock();document.getElementById('xt')?.remove();D=xt;for(const k of ['looms','stock','exp','adv','homes','wool','need','nums','orders','cpay'])D[k]=D[k]||[];D.seen=D.seen||Date.now();
  box=document.createElement('div');box.id='xt';box.innerHTML='<div class="head"><button type="button" data-menu="1" aria-label="مینو">☰</button><b id="x-title"></b></div><div class="about" id="x-about"></div><div id="x-top"></div><input data-find="1" placeholder="🔍 تلاش کریں" style="width:100%;box-sizing:border-box"><div id="x-view"></div><button type="button" class="go" data-pdf="1">📄 PDF ڈاؤن لوڈ</button> <button type="button" class="go" data-csv="1">⬇ Excel ڈاؤن لوڈ</button>';document.body.append(box);
@@ -827,10 +843,10 @@ function merge(b,l,r){
   for(const k of new Set([...rc.keys(),...lc.keys()])){const x=bc.get(k)||0,y=lc.get(k)||0,z=rc.get(k)||0;for(let i=0;i<Math.max(0,x?z+y-x:Math.max(y,z));i++)out.push(JSON.parse(k))}return out}
  if(obj(l)&&obj(r)){const o={};for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const bv=obj(b)?b[k]:undefined;if(bv!==undefined&&(l[k]===undefined||r[k]===undefined))continue;const v=l[k]===undefined?r[k]:merge(bv,l[k],r[k]);if(v!==undefined)o[k]=v}return o}
  return l}
-const state=()=>{let n=Date.now();for(const k of ['looms','homes','orders'])for(const x of xt[k]||[])x.uid=x.uid||n++;return JSON.parse(J({d,jobs,rates,log,phones,xt}))};
+const state=()=>{let n=Date.now();const c=canon();for(const t of [c.xt,c.xt.f2?.xt||{},xt])for(const k of ['looms','homes','orders'])for(const x of t[k]||[])x.uid=x.uid||n++;return JSON.parse(J(canon()))};
 const readBase=async()=>{try{return JSON.parse(dec.decode(await unseal(MK,JSON.parse(localStorage.getItem('qaleenBase')))))}catch(e){return{}}};
 const writeBase=async b=>localStorage.setItem('qaleenBase',J(await seal(MK,enc.encode(J(b)))));
-async function apply(s){d=s.d||{};jobs=s.jobs||[];log=s.log||[];phones=s.phones||{};for(const k in rates)delete rates[k];Object.assign(rates,s.rates||{});for(const k in xt)delete xt[k];Object.assign(xt,s.xt||{});if(cur!==null&&!d[cur])cur=null;await save();show()}
+async function apply(s){const f_=FAC;fxReset();log=s.log||[];fxSet(s);if(f_===2)fxSwitch(2);if(cur!==null&&!d[cur])cur=null;await save();show()}
 async function sync(){if(!me||!role)return;if(busy){again=true;return}busy=true;
  try{const L=state(),B=await readBase(),refs=SEC.map(s=>fb.doc(db,'shop',s)),view=role!=='full';
   const run=async get=>{const snaps=await Promise.all(refs.map(get)),R={};snaps.forEach((x,i)=>{if(x.exists())R[SEC[i]]=JSON.parse(x.data().j)});return R};
