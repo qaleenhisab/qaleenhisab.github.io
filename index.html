@@ -848,17 +848,17 @@ async function start(){if(started)return;started=true;
    if(user){try{role=user.email===OWNER?'full':(await f.getDoc(f.doc(db,'members',user.email))).data()?.role||null;status=role?'جڑ گیا':'اس نام کو اجازت نہیں دی گئی'}catch(e){status='اجازت معلوم نہیں ہو سکی'}
     if(role){unsub=f.onSnapshot(f.collection(db,'shop'),s=>{if(!s.metadata.hasPendingWrites)sync()},()=>{});sync()}}
    else status='جڑا ہوا نہیں';draw()});
- }catch(e){started=false;status='📴 انٹرنیٹ کے ساتھ دوبارہ کھولیں';draw()}}
+ }catch(e){started=false;status='📴 آن لائن حصہ لوڈ نہیں ہوا<br><small dir="ltr">'+String(e.message||e).replace(/[<>&]/g,'')+'</small>';draw()}}
 const card=document.createElement('div');card.className='xt-day';document.getElementById('dash').parentElement.append(card);
 function draw(){const user=auth?.currentUser;
  const html='<b>☁️ آن لائن حساب</b><div>'+status+'</div>'+(user?'<div><bdi>'+user.email.split('@')[0]+'</bdi></div><button type="button" data-c="now">ابھی تازہ کریں</button><button type="button" data-c="out">آن لائن سے نکلیں</button>'+(user.email===OWNER?'<button type="button" data-c="add">ممبر کی اجازت</button>':''):'<input id="cu" placeholder="یوزر نیم" autocapitalize="none" dir="ltr"><input id="cp" type="password" placeholder="پاس ورڈ" dir="ltr"><button type="button" data-c="in">جوڑیں</button>');
- if(card.dataset.h!==html){card.dataset.h=html;card.innerHTML=html}}
+ if(card.dataset.h!==html){const u_=card.querySelector('#cu')?.value,p_=card.querySelector('#cp')?.value;card.dataset.h=html;card.innerHTML=html;if(u_&&card.querySelector('#cu'))card.querySelector('#cu').value=u_;if(p_&&card.querySelector('#cp'))card.querySelector('#cp').value=p_}}
 card.onclick=async e=>{const c=e.target.dataset.c;if(!c)return;
- try{if(c==='in'){if(!auth){await start();if(!auth)return}await fb.signInWithEmailAndPassword(auth,card.querySelector('#cu').value.trim().toLowerCase()+DOM,card.querySelector('#cp').value)}
+ try{if(c==='in'){if(!auth){start();status='جڑنے کی تیاری… چند سیکنڈ بعد دوبارہ دبائیں';draw();return}await fb.signInWithEmailAndPassword(auth,card.querySelector('#cu').value.trim().toLowerCase()+DOM,card.querySelector('#cp').value)}
   else if(c==='out'){await fb.signOut(auth)}
   else if(c==='now'){await sync()}
   else{const n=(prompt('ممبر کا یوزر نیم (انگریزی میں)')||'').trim().toLowerCase();if(!n)return;const full=confirm('مکمل رسائی دینی ہے؟\nOK = مکمل، Cancel = صرف دیکھنا');await fb.setDoc(fb.doc(db,'members',n+DOM),{role:full?'full':'view'});alert(n+' کو اجازت مل گئی۔ اس کا اکاؤنٹ Firebase میں Add user سے بنائیں۔')}
- }catch(x){status='❌ نام یا پاس ورڈ غلط، یا انٹرنیٹ نہیں';draw()}};
+ }catch(x){const c_=x.code||x.message||'';status='❌ '+(/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c_)?'نام یا پاس ورڈ غلط':/network/.test(c_)?'انٹرنیٹ کا مسئلہ':/operation-not-allowed/.test(c_)?'Email/Password آن نہیں':'خرابی')+'<br><small dir="ltr">'+String(c_).replace(/[<>&]/g,'')+'</small>';draw()}};
 let last='';
 setInterval(()=>{card.hidden=!me||!!document.getElementById('dash').closest('[hidden]');if(!me)return;start();draw();if(role==='full'){const s=J(state());if(s!==last){last=s;sync()}}},3000);
 })();
